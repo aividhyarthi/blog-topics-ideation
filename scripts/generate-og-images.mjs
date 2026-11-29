@@ -686,6 +686,15 @@ const SPEC = {
       steps: ['review flagged', 'store reviews it', 'removed, only if it violates policy'] },
   'day-of-week-submission-affect-review-speed':
     { art: 'qa', takeaway: 'No store has ever put a number behind this one' },
+  'changing-subtitle-often-same-risk-as-title':
+    { art: 'threshold', takeaway: 'Real keyword weight, just below the title',
+      band: 'real weight, below the title' },
+  'numerals-vs-spelled-out-numbers-keyword-matching':
+    { art: 'diverge', takeaway: 'Looks the same to a person, not always to search',
+      a: '"5": a numeral', b: '"five": spelled out' },
+  'replying-to-reviews-in-users-own-language':
+    { art: 'diverge', takeaway: 'Same words, read very differently depending on the language',
+      a: 'their language: real attention', b: 'a different one: a template' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
