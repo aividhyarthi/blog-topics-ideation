@@ -695,6 +695,15 @@ const SPEC = {
   'replying-to-reviews-in-users-own-language':
     { art: 'diverge', takeaway: 'Same words, read very differently depending on the language',
       a: 'their language: real attention', b: 'a different one: a template' },
+  'limited-time-badge-conversion':
+    { art: 'threshold', takeaway: 'Real urgency works. A badge that never expires stops working.',
+      band: 'never actually expires' },
+  'developer-website-link-trust-ranking':
+    { art: 'diverge', takeaway: 'The link existing and the link actually working are two different things',
+      a: 'the checkbox: a link is set', b: 'the real effect: what it opens to' },
+  'multiple-unrelated-apps-one-developer-trust':
+    { art: 'diverge', takeaway: 'One page, read very differently depending on what else is on it',
+      a: 'focused: apps back each other up', b: 'scattered: less confidence in any one' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
