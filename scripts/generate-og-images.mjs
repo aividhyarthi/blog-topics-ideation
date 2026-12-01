@@ -704,6 +704,15 @@ const SPEC = {
   'multiple-unrelated-apps-one-developer-trust':
     { art: 'diverge', takeaway: 'One page, read very differently depending on what else is on it',
       a: 'focused: apps back each other up', b: 'scattered: less confidence in any one' },
+  'does-category-name-count-as-free-keyword':
+    { art: 'diverge', takeaway: 'Two separate systems, easy to mix up',
+      a: 'keyword field: feeds search', b: 'category: feeds browse and charts' },
+  'requires-internet-connection-affect-conversion':
+    { art: 'funnel', takeaway: 'A silent drop, before anyone leaves a complaint',
+      steps: ['weak signal on install', 'silent failure', 'closes app, never reviews'] },
+  'icon-similar-to-competitor-recognition':
+    { art: 'diverge', takeaway: 'Borrowed familiarity can help, or backfire entirely',
+      a: 'works: a brief familiar ride', b: 'backfires: mistaken identity' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
