@@ -5,14 +5,17 @@
 # AppRankr blog branch) once their scheduled time has passed. It does not
 # touch any other branch.
 #
-# Checks every 2 hours. Each run pushes every queued post that's come due since the last check (see
-# scripts/drain-stagger-queue.mjs), so a 2-hourly check loses nothing - a post just goes live within 2
-# hours of its scheduled time instead of within 20 minutes. Comfortable for the current 3-5 posts/day pace.
+# Runs every 20 minutes. A 2-hourly version of this cron went 21+ hours with
+# zero scheduled runs on 2026-12-01/02 (confirmed via the Actions API — no
+# "schedule"-event runs after 2026-12-01T06:40 UTC), stranding a queued post
+# well past its publish time. Reverted to the tighter interval this was
+# originally built and verified with, so a similar gap costs at most ~20
+# minutes of lateness instead of the better part of a day.
 name: Drain AppRankr blog publish queue
 
 on:
   schedule:
-    - cron: '0 */2 * * *'
+    - cron: '*/20 * * * *'
   workflow_dispatch:
 
 permissions:
