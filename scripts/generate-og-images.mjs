@@ -713,6 +713,14 @@ const SPEC = {
   'icon-similar-to-competitor-recognition':
     { art: 'diverge', takeaway: 'Borrowed familiarity can help, or backfire entirely',
       a: 'works: a brief familiar ride', b: 'backfires: mistaken identity' },
+  'google-play-auto-translates-listing-languages':
+    { art: 'qa', takeaway: 'Shown in their language either way, machine-made or not' },
+  'replying-reset-review-position-top':
+    { art: 'diverge', takeaway: 'Two different dates, and only one sets the sort order',
+      a: 'review date: sets the position', b: 'reply date: attached, not counted' },
+  'age-rating-questionnaire-reviewed-every-update':
+    { art: 'threshold', takeaway: 'Stays accurate only if you update it yourself',
+      band: 'content changed, rating didn’t' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
