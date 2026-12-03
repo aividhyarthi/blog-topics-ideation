@@ -721,6 +721,15 @@ const SPEC = {
   'age-rating-questionnaire-reviewed-every-update':
     { art: 'threshold', takeaway: 'Stays accurate only if you update it yourself',
       band: 'content changed, rating didn’t' },
+  'keyword-stuffing-app-name-suspension-risk':
+    { art: 'threshold', takeaway: 'Google’s own word for this isn’t "ineffective." It’s "suspension."',
+      band: 'repetitive or irrelevant keywords' },
+  'submitting-new-build-while-in-review-slow-down':
+    { art: 'diverge', takeaway: 'The fix that feels fast often costs more than waiting',
+      a: 'wait: ships on time', b: 'resubmit: review starts over' },
+  'reply-address-every-point-or-short-thanks':
+    { art: 'diverge', takeaway: 'The same short line, read two very different ways',
+      a: 'a compliment: short fits fine', b: 'a real problem: reads as dismissive' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
