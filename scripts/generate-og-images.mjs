@@ -730,6 +730,15 @@ const SPEC = {
   'reply-address-every-point-or-short-thanks':
     { art: 'diverge', takeaway: 'The same short line, read two very different ways',
       a: 'a compliment: short fits fine', b: 'a real problem: reads as dismissive' },
+  'claiming-number-one-app-description-policy':
+    { art: 'threshold', takeaway: 'Not about whether it’s true. About the kind of claim itself.',
+      band: 'ranking or performance claim' },
+  'lifetime-purchase-vs-subscription-conversion':
+    { art: 'diverge', takeaway: 'Two different questions, not one price point',
+      a: 'subscription: worth it, ongoing', b: 'lifetime: worth it, once, for certainty' },
+  'long-keyword-phrase-vs-short-keywords-indexing':
+    { art: 'diverge', takeaway: 'Not guaranteed to match the same searches',
+      a: 'one phrase: an exact combination', b: 'separate words: a wider, looser net' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
