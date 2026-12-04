@@ -636,6 +636,100 @@ const SPEC = {
   'external-award-badge-conversion':
     { art: 'diverge', takeaway: 'The same badge means nothing without recognition',
       a: 'source they know', b: 'source they don’t' },
+  'in-app-update-api-flexible-vs-immediate':
+    { art: 'diverge', takeaway: 'Two modes, built for opposite kinds of urgency',
+      a: 'flexible: background, no block', b: 'immediate: full block, restart' },
+  'forced-account-creation-before-first-use':
+    { art: 'funnel', takeaway: 'A wall before any value loses people who would have stayed',
+      steps: ['app opens', 'sign-up wall', 'the actual product'] },
+  'screenshot-order-or-just-the-first-one':
+    { art: 'qa', takeaway: 'The first one is seen by everyone. The rest, only by the curious.' },
+  'supported-device-list-affects-what-you-rank-for':
+    { art: 'funnel', takeaway: 'Not a lower rank. Not a candidate at all.',
+      steps: ['user searches', 'device check', 'your app, if eligible'] },
+  'free-and-paid-version-split-keyword-rankings':
+    { art: 'diverge', takeaway: 'One product, two listings, one shared pool of searches',
+      a: 'free listing: its own signal', b: 'paid listing: its own signal' },
+  'do-reviews-from-an-old-version-still-count':
+    { art: 'qa', takeaway: 'Fixed the bug. The review it caused is still full weight.' },
+  'mentioning-competitor-name-in-description-risk':
+    { art: 'diverge', takeaway: 'Same name, two very different kinds of risk',
+      a: 'as a keyword: mostly ineffective', b: 'in your copy: a policy risk' },
+  'number-of-screenshots-affect-conversion':
+    { art: 'qa', takeaway: 'Four strong screenshots beat eight weak ones' },
+  'broken-privacy-policy-link-hurt-ranking':
+    { art: 'funnel', takeaway: 'Not a rank penalty. A listing pulled from search entirely.',
+      steps: ['link breaks quietly', 'compliance flag', 'listing out of search'] },
+  'app-store-connect-retention-messages-subscriptions':
+    { art: 'funnel', takeaway: 'A new moment to make your case, right before they leave',
+      steps: ['subscriber starts cancel', 'retention message', 'win-back offer, if they still leave'] },
+  'age-rating-content-descriptors-shared-location-dating':
+    { art: 'threshold', takeaway: 'A real deadline, not a soft suggestion',
+      band: 'must be declared by Jan 12, 2027' },
+  'editors-choice-badge-ranking-weight-or-visibility':
+    { art: 'diverge', takeaway: 'Two different channels, not one ranking signal',
+      a: 'keyword rank: matching and signals', b: 'curation: a human choice' },
+  'emoji-in-title-keyword-matching':
+    { art: 'diverge', takeaway: 'No searchable text, no effect on matching either way',
+      a: 'visual: catches the eye', b: 'matching: carries no text' },
+  'order-of-iap-list-affect-conversion':
+    { art: 'funnel', takeaway: 'Attention drops off fast after the first item',
+      steps: ['item 1: seen by everyone', 'item 2-3: seen by most', 'item 5+: seen by few'] },
+  'target-audience-age-group-setting-visibility':
+    { art: 'diverge', takeaway: 'Two separate declarations, easy to let drift apart',
+      a: 'content rating: what’s inside', b: 'target audience: who it’s for' },
+  'google-play-four-pillars-of-app-quality':
+    { art: 'chips', takeaway: 'Four named pillars, each with a Good and a Great bar',
+      chips: ['core value', 'user experience', 'technical quality', 'privacy and security'] },
+  'flagging-a-fake-review-removed-or-just-reviewed':
+    { art: 'funnel', takeaway: 'Still live, still counted, while the flag sits in review',
+      steps: ['review flagged', 'store reviews it', 'removed, only if it violates policy'] },
+  'day-of-week-submission-affect-review-speed':
+    { art: 'qa', takeaway: 'No store has ever put a number behind this one' },
+  'changing-subtitle-often-same-risk-as-title':
+    { art: 'threshold', takeaway: 'Real keyword weight, just below the title',
+      band: 'real weight, below the title' },
+  'numerals-vs-spelled-out-numbers-keyword-matching':
+    { art: 'diverge', takeaway: 'Looks the same to a person, not always to search',
+      a: '"5": a numeral', b: '"five": spelled out' },
+  'replying-to-reviews-in-users-own-language':
+    { art: 'diverge', takeaway: 'Same words, read very differently depending on the language',
+      a: 'their language: real attention', b: 'a different one: a template' },
+  'limited-time-badge-conversion':
+    { art: 'threshold', takeaway: 'Real urgency works. A badge that never expires stops working.',
+      band: 'never actually expires' },
+  'developer-website-link-trust-ranking':
+    { art: 'diverge', takeaway: 'The link existing and the link actually working are two different things',
+      a: 'the checkbox: a link is set', b: 'the real effect: what it opens to' },
+  'multiple-unrelated-apps-one-developer-trust':
+    { art: 'diverge', takeaway: 'One page, read very differently depending on what else is on it',
+      a: 'focused: apps back each other up', b: 'scattered: less confidence in any one' },
+  'does-category-name-count-as-free-keyword':
+    { art: 'diverge', takeaway: 'Two separate systems, easy to mix up',
+      a: 'keyword field: feeds search', b: 'category: feeds browse and charts' },
+  'requires-internet-connection-affect-conversion':
+    { art: 'funnel', takeaway: 'A silent drop, before anyone leaves a complaint',
+      steps: ['weak signal on install', 'silent failure', 'closes app, never reviews'] },
+  'icon-similar-to-competitor-recognition':
+    { art: 'diverge', takeaway: 'Borrowed familiarity can help, or backfire entirely',
+      a: 'works: a brief familiar ride', b: 'backfires: mistaken identity' },
+  'google-play-auto-translates-listing-languages':
+    { art: 'qa', takeaway: 'Shown in their language either way, machine-made or not' },
+  'replying-reset-review-position-top':
+    { art: 'diverge', takeaway: 'Two different dates, and only one sets the sort order',
+      a: 'review date: sets the position', b: 'reply date: attached, not counted' },
+  'age-rating-questionnaire-reviewed-every-update':
+    { art: 'threshold', takeaway: 'Stays accurate only if you update it yourself',
+      band: 'content changed, rating didn’t' },
+  'keyword-stuffing-app-name-suspension-risk':
+    { art: 'threshold', takeaway: 'Google’s own word for this isn’t "ineffective." It’s "suspension."',
+      band: 'repetitive or irrelevant keywords' },
+  'submitting-new-build-while-in-review-slow-down':
+    { art: 'diverge', takeaway: 'The fix that feels fast often costs more than waiting',
+      a: 'wait: ships on time', b: 'resubmit: review starts over' },
+  'reply-address-every-point-or-short-thanks':
+    { art: 'diverge', takeaway: 'The same short line, read two very different ways',
+      a: 'a compliment: short fits fine', b: 'a real problem: reads as dismissive' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
