@@ -739,6 +739,15 @@ const SPEC = {
   'long-keyword-phrase-vs-short-keywords-indexing':
     { art: 'diverge', takeaway: 'Not guaranteed to match the same searches',
       a: 'one phrase: an exact combination', b: 'separate words: a wider, looser net' },
+  'zero-reviews-worse-than-few-negative':
+    { art: 'diverge', takeaway: 'Some real proof beats a blank page',
+      a: 'a few mixed reviews: real evidence', b: 'zero reviews: nothing to go on' },
+  'minimum-storage-requirement-affect-conversion':
+    { art: 'diverge', takeaway: 'Two different numbers, only one shown clearly',
+      a: 'download size: what you see', b: 'real footprint: what it settles into' },
+  'family-sharing-affect-install-count-conversion':
+    { art: 'diverge', takeaway: 'One purchase, counted as several installs',
+      a: 'raw installs: every device', b: 'real decisions: often just one' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
