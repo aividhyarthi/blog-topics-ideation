@@ -748,6 +748,15 @@ const SPEC = {
   'family-sharing-affect-install-count-conversion':
     { art: 'diverge', takeaway: 'One purchase, counted as several installs',
       a: 'raw installs: every device', b: 'real decisions: often just one' },
+  'google-play-points-affect-conversion-or-loyalty':
+    { art: 'diverge', takeaway: 'Nothing to reward yet, versus real repeat activity',
+      a: 'new install: nothing to reward', b: 'existing user: real activity to reward' },
+  'developer-name-indexed-as-keyword':
+    { art: 'diverge', takeaway: 'Two different things, easy to treat as one',
+      a: 'title, keyword field: feeds search', b: 'developer name: no confirmed role' },
+  'long-splash-screen-day-one-retention':
+    { art: 'threshold', takeaway: 'The same delay, costing far more at the very start',
+      band: 'before any trust exists yet' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
