@@ -757,6 +757,15 @@ const SPEC = {
   'long-splash-screen-day-one-retention':
     { art: 'threshold', takeaway: 'The same delay, costing far more at the very start',
       band: 'before any trust exists yet' },
+  'pre-orders-affect-ranking-before-launch':
+    { art: 'funnel', takeaway: 'All at once, right at launch, not gradually before it',
+      steps: ['pre-order: a promise', 'launch day', 'automatic install, for everyone'] },
+  'user-review-mentioning-competitor-flagged':
+    { art: 'diverge', takeaway: 'Your copy and a user’s own review face different rules',
+      a: 'your description: real limits', b: 'their review: usually just fine' },
+  'duplicate-apps-different-bundle-ids-content':
+    { art: 'threshold', takeaway: 'A new ID changes nothing about the real comparison',
+      band: 'near-identical, nothing else different' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
