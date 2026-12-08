@@ -766,6 +766,15 @@ const SPEC = {
   'duplicate-apps-different-bundle-ids-content':
     { art: 'threshold', takeaway: 'A new ID changes nothing about the real comparison',
       band: 'near-identical, nothing else different' },
+  'internal-test-locks-out-open-closed-testing':
+    { art: 'threshold', takeaway: 'A real, stated rule, not a vague guideline',
+      band: 'locked out until you opt out' },
+  'free-trial-no-credit-card-convert-better':
+    { art: 'diverge', takeaway: 'More signups, or more pre-qualified ones. Not both at once.',
+      a: 'no card: more signups', b: 'card upfront: fewer, more committed' },
+  'punctuation-in-title-keyword-matching':
+    { art: 'diverge', takeaway: 'Reads the same to a person, not confirmed the same to search',
+      a: 'a hyphen or ampersand: a style choice', b: 'matching: not guaranteed identical' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
