@@ -775,6 +775,15 @@ const SPEC = {
   'punctuation-in-title-keyword-matching':
     { art: 'diverge', takeaway: 'Reads the same to a person, not confirmed the same to search',
       a: 'a hyphen or ampersand: a style choice', b: 'matching: not guaranteed identical' },
+  'account-deletion-in-app-or-support-link':
+    { art: 'diverge', takeaway: 'Same end result, a different path to get there',
+      a: 'in-app flow: meets the bar', b: 'support email: a different path' },
+  'total-rating-count-trust-signal':
+    { art: 'diverge', takeaway: 'Same score, read very differently depending on the count',
+      a: 'few ratings: thin proof', b: 'many ratings: real consensus' },
+  'icon-transparent-vs-solid-background':
+    { art: 'diverge', takeaway: 'What a design file shows and what a real screen shows can differ',
+      a: 'design preview: clean, as planned', b: 'real screen: depends what’s behind it' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
