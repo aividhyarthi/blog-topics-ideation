@@ -784,6 +784,15 @@ const SPEC = {
   'icon-transparent-vs-solid-background':
     { art: 'diverge', takeaway: 'What a design file shows and what a real screen shows can differ',
       a: 'design preview: clean, as planned', b: 'real screen: depends what’s behind it' },
+  'new-developer-testing-requirement-blocks-pre-registration':
+    { art: 'threshold', takeaway: 'One requirement, gating more than just your launch',
+      band: 'locked out of pre-registration and open testing too' },
+  'in-app-prompt-rating-vs-direct-store-rating':
+    { art: 'diverge', takeaway: 'Same rating system, a very different mix of who shows up',
+      a: 'store page: strong opinions seek it out', b: 'in-app prompt: reaches the quiet majority' },
+  'dark-mode-support-affect-conversion':
+    { art: 'diverge', takeaway: 'A screenshot and a feature solve two different problems',
+      a: 'dark screenshot: affects the install tap', b: 'real support: affects what happens after' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
