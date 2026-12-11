@@ -48,6 +48,42 @@ const { active } = Astro.props as Props;
   .navlinks a.btn:hover { background: #d1d5db; }
 </style>
 
+<style is:global>
+  /* Mobile readability. The blog's desktop sizes (10–14.5px for previews,
+     dates, tags, sidebar and footer) read as tiny on a phone. Every blog page
+     (index, topic, post) renders this nav, so one global block here bumps
+     text on small screens only — desktop is untouched. !important is needed
+     to beat Astro's scoped per-page styles. */
+  @media (max-width: 640px) {
+    /* post previews + article body */
+    .postcard p, .lede { font-size: 16px !important; line-height: 1.6 !important; }
+    .postcard h2 { font-size: 20px !important; line-height: 1.3 !important; }
+    article p, article li, article ul, article ol { font-size: 17px !important; line-height: 1.7 !important; }
+    article h2 { font-size: 22px !important; }
+    article table { font-size: 15px !important; }
+    article thead th { font-size: 12.5px !important; }
+    article blockquote p { font-size: 16px !important; }
+    .faq-q { font-size: 17px !important; }
+    .faq-a { font-size: 16px !important; }
+    /* small labels: dates, categories, breadcrumbs */
+    .postmeta, .crumbs { font-size: 14px !important; }
+    .posttheme { font-size: 12.5px !important; }
+    .themefilter button { font-size: 14px !important; }
+    /* nav */
+    .navlinks a.plain, .navlinks a.btn { font-size: 15px !important; }
+    .navlinks .mail { font-size: 13.5px !important; }
+    /* sidebar */
+    .cta-body, .cta-btn { font-size: 15px !important; }
+    .recent-card a, .kw-card a { font-size: 15px !important; }
+    .recent-title, .kw-title { font-size: 12.5px !important; }
+    .kw-theme { font-size: 12px !important; }
+    /* footer */
+    .sf-blurb, .sf-col a { font-size: 15px !important; }
+    .sf-heading { font-size: 12.5px !important; }
+    .sf-bottom, footer { font-size: 13.5px !important; }
+  }
+</style>
+
 <script>
   // Progressive upgrade: a signed-in reader gets the same destinations the
   // in-product nav offers (Welcome, not the logged-out trial pitch), instead
