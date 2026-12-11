@@ -793,6 +793,14 @@ const SPEC = {
   'dark-mode-support-affect-conversion':
     { art: 'diverge', takeaway: 'A screenshot and a feature solve two different problems',
       a: 'dark screenshot: affects the install tap', b: 'real support: affects what happens after' },
+  'install-to-open-rate-ranking-signal':
+    { art: 'qa', takeaway: 'Not confirmed as a ranking factor, still worth fixing either way' },
+  'merging-two-apps-into-one-ratings-history':
+    { art: 'diverge', takeaway: 'An ownership transfer carries history. A merge does not.',
+      a: 'transfer: same listing, history stays', b: 'merge: two histories, neither blends' },
+  'showing-price-in-screenshots-conversion':
+    { art: 'diverge', takeaway: 'The same honest number helps one model and hurts another',
+      a: 'premium: price pre-qualifies', b: 'freemium: price adds friction early' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
