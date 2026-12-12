@@ -801,6 +801,13 @@ const SPEC = {
   'showing-price-in-screenshots-conversion':
     { art: 'diverge', takeaway: 'The same honest number helps one model and hurts another',
       a: 'premium: price pre-qualifies', b: 'freemium: price adds friction early' },
+  'app-store-listing-age-as-trust-signal':
+    { art: 'growth', takeaway: 'Age itself is not the signal. What it builds up over time is.', label: 'reviews and history' },
+  'review-mentioning-competitor-name-search-surfacing':
+    { art: 'qa', takeaway: 'Review text is not a documented input to search matching' },
+  'keyword-repetition-count-long-description':
+    { art: 'threshold', takeaway: 'One natural mention covers it. More repeats just risk stuffing.',
+      band: 'past this point, it reads as keyword stuffing' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
