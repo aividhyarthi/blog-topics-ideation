@@ -808,6 +808,13 @@ const SPEC = {
   'keyword-repetition-count-long-description':
     { art: 'threshold', takeaway: 'One natural mention covers it. More repeats just risk stuffing.',
       band: 'past this point, it reads as keyword stuffing' },
+  'seasonal-icon-swap-reset-ranking-signals':
+    { art: 'qa', takeaway: 'A temporary icon is a recognition risk, not a ranking reset' },
+  'subscription-group-default-offer-ranking':
+    { art: 'qa', takeaway: 'Not a direct ranking input, only an indirect one through retention' },
+  'app-store-ownership-transfer-history-carryover':
+    { art: 'diverge', takeaway: 'Same goal as Google Play transfer, gated by eligibility rules',
+      a: 'qualifying transfer: history stays', b: 'new submission: starts from zero' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
