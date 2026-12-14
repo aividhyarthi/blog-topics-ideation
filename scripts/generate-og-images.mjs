@@ -818,6 +818,13 @@ const SPEC = {
   'structuring-app-content-for-llm-citation':
     { art: 'diverge', takeaway: 'An LLM extracts facts. It does not read a pitch the way a person does.',
       a: 'plain fact: easy to extract', b: 'persuasive copy: fact buried in framing' },
+  'closed-testing-to-production-reviews-carryover':
+    { art: 'qa', takeaway: 'Testing and production are the same listing. Reviews carry straight through.' },
+  'can-developer-pin-review-top-listing':
+    { art: 'qa', takeaway: 'No pin button exists. Only indirect levers shape what surfaces.' },
+  'text-captions-screenshots-conversion':
+    { art: 'diverge', takeaway: 'A caption earns its space only by adding what the image cannot',
+      a: 'adds a real benefit: helps', b: 'restates the image: clutter' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
