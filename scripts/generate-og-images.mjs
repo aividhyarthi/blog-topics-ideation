@@ -815,6 +815,9 @@ const SPEC = {
   'app-store-ownership-transfer-history-carryover':
     { art: 'diverge', takeaway: 'Same goal as Google Play transfer, gated by eligibility rules',
       a: 'qualifying transfer: history stays', b: 'new submission: starts from zero' },
+  'structuring-app-content-for-llm-citation':
+    { art: 'diverge', takeaway: 'An LLM extracts facts. It does not read a pitch the way a person does.',
+      a: 'plain fact: easy to extract', b: 'persuasive copy: fact buried in framing' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
