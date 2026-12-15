@@ -825,6 +825,13 @@ const SPEC = {
   'text-captions-screenshots-conversion':
     { art: 'diverge', takeaway: 'A caption earns its space only by adding what the image cannot',
       a: 'adds a real benefit: helps', b: 'restates the image: clutter' },
+  'large-screen-quality-tier-phone-ranking':
+    { art: 'qa', takeaway: 'A large screen grade and phone ranking measure different things' },
+  'apple-app-replacement-feature-explained':
+    { art: 'qa', takeaway: 'Icon and data move over. Whether ratings do is not documented yet.' },
+  'preorder-price-change-affects-existing-preorders':
+    { art: 'threshold', takeaway: "Apple charges the lower of two prices. Pre-orderers can't lose.",
+      band: 'protected: always charged the lower price' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
