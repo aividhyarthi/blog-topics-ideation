@@ -832,6 +832,13 @@ const SPEC = {
   'preorder-price-change-affects-existing-preorders':
     { art: 'threshold', takeaway: "Apple charges the lower of two prices. Pre-orderers can't lose.",
       band: 'protected: always charged the lower price' },
+  'developer-reply-character-limit-reviews':
+    { art: 'threshold', takeaway: 'Both consoles cap reply length. Check the field, not an old number.',
+      band: 'over the limit: submission blocked' },
+  'subscription-price-increase-notice-requirements':
+    { art: 'qa', takeaway: "Google states a day count. Apple's own page does not." },
+  'video-poster-frame-acts-like-screenshot':
+    { art: 'qa', takeaway: '100% of visitors see the poster frame. Not all watch the video.' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
