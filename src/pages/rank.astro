@@ -3142,9 +3142,13 @@ ai photo enhancer"></textarea>
 
       // Clicking a keyword in either table opens this — the full position
       // history for just that keyword, reusing the same low-is-good line
-      // chart as the category-rank trend, paired with that list's own date
-      // keys (daily-tracked and coverage are checked on different
-      // schedules, so their snapshot histories don't line up 1:1).
+      // chart as the category-rank trend. Uses the trend row's OWN
+      // `dateKeys` (1:1 with its `history` by index, see keywordTrends) —
+      // NOT app.overview/coverageOverview.days, which drops any day the app
+      // wasn't checked at all and so can be a different length. Zipping
+      // history[i] against a shorter days[i] silently shifted every point
+      // after the first gap onto the wrong date, which is what made the
+      // chart look like the rank was lagging behind the real dates.
       function openKeywordHistory(appKey, listType, keyword) {
         const app = state.apps.find((a) => a.key === appKey);
         if (!app) return;
@@ -3158,8 +3162,7 @@ ai photo enhancer"></textarea>
           t = trends.find((x) => x.keyword === keyword);
         }
         if (!t) return;
-        const dateKeys = (listType === 'coverage' ? (app.coverageOverview && app.coverageOverview.days) : (app.overview && app.overview.days)) || [];
-        const dks = dateKeys.map((d) => d.dateKey);
+        const dks = t.dateKeys || [];
         const volume = (app.keywordVolumes || {})[keyword];
         const webVolume = (app.keywordWebVolumes || {})[keyword];
         const cpc = (app.keywordCpc || {})[keyword];
@@ -3723,10 +3726,11 @@ ai photo enhancer"></textarea>
           <div class="section-head"><h2>Settings</h2><p class="hint">${state.readOnly ? 'A shared view can edit keywords, annotations, Android vitals, competitors and rank-drop alerts — everything else here is the account owner\'s.' : 'Everything you can edit for this app lives here.'}</p></div>
           <div class="settings-block no-print">
             <h4>Daily-tracked keywords</h4>
-            <p class="hint" style="margin:0 0 8px;">One keyword per line (or comma-separated). Pasting straight from a spreadsheet with search volume in the next column works too — "keyword&nbsp;&nbsp;&nbsp;1234" or "keyword, 1234" per line, or up to 4 columns (keyword, web volume, app volume, CPC) if you have all of it. Saving re-checks this app's rankings right away. <b>This list is checked daily and capped by your plan</b> — bigger lists go in the All keywords list below.</p>
+            <p class="hint" style="margin:0 0 8px;">One keyword per line (or comma-separated). Pasting straight from a spreadsheet with search volume in the next column works too — "keyword&nbsp;&nbsp;&nbsp;1234" or "keyword, 1234" per line, or up to 4 columns (keyword, web volume, app volume, CPC) if you have all of it. "Save only" just updates the list — use it for quick edits (adding or removing one keyword) when you don't need a fresh check right away. "Save &amp; check ranks" re-checks this app's rankings immediately after saving. <b>This list is checked daily and capped by your plan</b> — bigger lists go in the All keywords list below.</p>
             <textarea data-role="kwtext">${esc((app.keywords || []).join('\n'))}</textarea>
             <div class="row" style="margin-top:8px;">
-              <button class="ghost" data-act="save-kw">Save keywords &amp; check ranks</button>
+              <button class="ghost" data-act="save-kw-only">Save only</button>
+              <button class="ghost" data-act="save-kw">Save &amp; check ranks</button>
               ${(app.coverageKeywords || []).length ? `<button class="ghost" data-act="curate-daily">Preview: top-ranked + highest-volume (30d)</button>` : ''}
             </div>
             ${(app.coverageKeywords || []).length ? `<p class="hint" style="margin-top:8px;">If your All Keywords list is too big to fully check every day, this fills the box above (up to your plan's daily cap) with keywords picked from the last 30 days: every keyword that's ranked top 20 at any point (kept regardless of volume), then filled out by search volume — for you to review. Nothing is saved until you click "Save keywords &amp; check ranks" yourself. Your All Keywords list itself is untouched either way.</p>` : ''}
@@ -4084,7 +4088,7 @@ ai photo enhancer"></textarea>
       // /api/rank.ts) — everything else stays hidden.
       const READONLY_SAFE_ACTS = new Set([
         'pdf', 'close-addapp-modal', 'close-kwmodal', 'dismiss-discover',
-        'save-kw', 'save-coverage', 'save-report-emails', 'save-alert',
+        'save-kw', 'save-kw-only', 'save-coverage', 'save-report-emails', 'save-alert',
         'add-competitor', 'remove-competitor', 'save-annotation', 'remove-annotation',
         'save-quality-metrics', 'save-csl-titles',
       ]);
@@ -4480,6 +4484,16 @@ ai photo enhancer"></textarea>
             if (notes.length) showInfo(notes.join(' ')); else showToast('Keywords saved — fresh ranks below');
             const saved = data.apps.find((a) => a.key === key);
             if (saved) checkAsoFor(saved);
+            return data;
+          });
+          return;
+        }
+        if (act === 'save-kw-only') {
+          withBusy(btn, 'Saving…', async () => {
+            const data = await api({ action: 'set-keywords', key, keywords: card.querySelector('[data-role="kwtext"]').value, skipCheck: true });
+            const notes = [];
+            if (data.keywordsTruncated) notes.push(truncationMsg(data.keywordsTruncated));
+            if (notes.length) showInfo(notes.join(' ')); else showToast('Keywords saved — ranks will update on the next check');
             return data;
           });
           return;

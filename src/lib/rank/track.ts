@@ -71,6 +71,13 @@ export function isWithinCheckWindow(app: TrackedApp, now = new Date()): boolean 
  */
 export function keywordTrends(app: TrackedApp, snapshots: RankSnapshot[], historyDays = 30, keywordList: string[] = app.keywords): KeywordTrend[] {
   const perSnap = snapshots.map((s) => s.apps.find((a) => a.key === app.key) || null);
+  // Paired 1:1 with `history` below (both sliced from the same `snapshots`
+  // array with the same `-historyDays`) — callers must zip history[i] with
+  // THIS array, not with overviewSeries' `days` (which drops any day the
+  // app wasn't checked at all). Using overviewSeries' days instead silently
+  // shifts every point after the first gap onto the wrong date, which is
+  // exactly what made the keyword history chart look like it was lagging.
+  const histDateKeys = snapshots.slice(-historyDays).map((s) => s.dateKey);
   // "Latest" means the newest day THIS APP was actually checked — not simply
   // the newest snapshot file. Apps run in staggered windows, so a snapshot
   // written at 06:00 for the app whose window just closed holds no row for an
@@ -97,6 +104,7 @@ export function keywordTrends(app: TrackedApp, snapshots: RankSnapshot[], histor
       delta: cur?.position != null && before?.position != null ? before.position - cur.position : null,
       best: ranked.length ? Math.min(...ranked) : null,
       history,
+      dateKeys: histDateKeys,
       top: cur?.top ?? [],
       matchedTitle: cur?.matchedTitle ?? null,
       // cur is null both when the keyword was searched and ranked beyond

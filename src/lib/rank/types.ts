@@ -287,6 +287,10 @@ export interface KeywordTrend {
   best: number | null; // best (lowest) position ever recorded
   /** Oldest→newest positions for the sparkline (null = unranked that day). */
   history: (number | null)[];
+  /** `history[i]`'s real calendar date — pair these by index, never
+   * `overviewSeries`' `days` (which drops unchecked days and so can be a
+   * different length from `history`). */
+  dateKeys: string[];
   top: { appId: string; title: string }[];
   /** See KeywordRank.matchedTitle — carried through from the latest check. */
   matchedTitle?: string | null;

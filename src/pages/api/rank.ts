@@ -736,7 +736,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
     app.keywordWebVolumes = { ...(app.keywordWebVolumes || {}), ...incoming.webVolumes };
     app.keywordCpc = { ...(app.keywordCpc || {}), ...incoming.cpc };
     saveConfig(cfg, userId);
-    const checkError = await checkAfterEdit(app, userId);
+    // 'skipCheck' is the "Save only" button — a plain list edit (adding or
+    // removing a keyword) shouldn't force a full live re-check of every
+    // other keyword in the list just to persist the edit. The nightly cron
+    // (or an explicit "Save & check ranks" / "Check all keyword rankings"
+    // click) still covers getting fresh ranks.
+    const checkError = body.skipCheck ? undefined : await checkAfterEdit(app, userId);
     const keywordsTruncated = action === 'set-keywords' && totalParsed > app.keywords.length
       ? { saved: app.keywords.length, total: totalParsed } : null;
     return json({ ok: true, checkError, keywordsTruncated, ...statePayload(userId) });
