@@ -201,7 +201,12 @@ const limitsText = product && plan
       .insight.neutral { border-left-color: var(--line2); }
       .insight-t { font-size: 13.5px; font-weight: 700; margin-bottom: 3px; }
       .insight-d { font-size: 13px; color: var(--muted); line-height: 1.55; }
-      .viztip { position: fixed; z-index: 60; pointer-events: none; background: var(--card2); border: 1px solid var(--line); border-radius: 7px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); padding: 8px 11px; font-size: 12px; display: none; min-width: 130px; }
+      /* z-index 80: must beat .kwmodal-backdrop (70) — this tooltip is the
+         one shown when hovering a chart INSIDE the keyword-history modal
+         (openKeywordHistory), not just on the page's own charts. At 60 it
+         was rendering behind the modal, which looked like the popup for a
+         hovered point was appearing "behind" instead of on top of it. */
+      .viztip { position: fixed; z-index: 80; pointer-events: none; background: var(--card2); border: 1px solid var(--line); border-radius: 7px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); padding: 8px 11px; font-size: 12px; display: none; min-width: 130px; }
       /* Annotation/auto-mark on the visibility chart: sits right at the
          x-axis under its date, sharing that day's hover column instead of
          its own full-height guide line — a barcode of dashed lines across
