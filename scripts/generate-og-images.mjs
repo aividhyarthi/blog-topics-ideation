@@ -839,6 +839,14 @@ const SPEC = {
     { art: 'qa', takeaway: "Google states a day count. Apple's own page does not." },
   'video-poster-frame-acts-like-screenshot':
     { art: 'qa', takeaway: '100% of visitors see the poster frame. Not all watch the video.' },
+  'staggered-rollout-percentage-visibility-ranking':
+    { art: 'qa', takeaway: 'A rollout percentage controls updates, not store visibility' },
+  'google-play-in-app-review-cooldown-undocumented':
+    { art: 'diverge', takeaway: 'One platform publishes the number. The other describes a quota.',
+      a: 'Apple: 3 times per year, stated', b: 'Google: internal quota, not published' },
+  'apostrophe-in-keyword-matching':
+    { art: 'diverge', takeaway: 'Reads the same to a person, not confirmed the same to search',
+      a: "women's shoes: with apostrophe", b: 'womens shoes: matching not guaranteed' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
