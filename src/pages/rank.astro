@@ -207,16 +207,24 @@ const limitsText = product && plan
       .cslcard-title { font-size: 13.5px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px; }
       .cslcard-stats { display: flex; align-items: center; gap: 12px; }
       .cslcard-stats .tile { border: none; padding: 0; background: none; min-width: auto; }
-      .cslcard-body { padding: 0 14px 12px; border-top: 1px solid var(--line); margin-top: 2px; padding-top: 12px; }
-      .bucketrow { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-      .bchip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+      .cslcard-body { padding: 0 14px 12px; border-top: 1px solid var(--line); margin-top: 10px; padding-top: 12px; }
+      .bucketrow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+      .bchip { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+      .cslcard.cslpending { background: var(--bg); border-style: dashed; }
+      .cslcard.cslpending .cslcard-title { color: var(--muted); font-weight: 600; }
+      .cslcard.cslpending .pill.cc { opacity: 0.7; }
 
       .cslglance { margin-bottom: 16px; }
-      .cslbar-row { display: grid; grid-template-columns: 140px 1fr 56px; align-items: center; gap: 10px; margin-top: 8px; }
-      .cslbar-lbl { font-size: 12.5px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .cslbar-track { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+      .cslrank-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+      .cslrank-row:first-of-type { margin-top: 10px; }
+      .cslrank-no { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--bg); color: var(--muted); font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+      .cslrank-row:first-of-type .cslrank-no { background: var(--ink); color: #fff; }
+      .cslrank-main { flex: 1; min-width: 0; }
+      .cslrank-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+      .cslrank-name { font-size: 13px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cslrank-val { font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+      .cslbar-track { height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; }
       .cslbar-fill { height: 100%; background: var(--ok); border-radius: 999px; }
-      .cslbar-val { font-size: 12px; font-weight: 700; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
       /* --- Daily Snapshot: a framed, screenshot-sized card for sharing
          outside the tool (WhatsApp/Slack report groups) --- */
       .insight { padding: 10px 0 10px 12px; border-left: 3px solid var(--line); border-top: 1px solid var(--bg); }
@@ -3975,32 +3983,42 @@ ai photo enhancer"></textarea>
             <div class="section-head"><h2>Listings</h2><p class="hint">Which keywords rank under each Custom Store Listing, their current/best rank, and how that listing compares against your linked competitors on those same terms.</p></div>
             <p class="hint">No CSL titles saved yet — add them under Settings → Custom store listing (CSL) titles to see a report here.</p>`;
           }
-          // "At a glance" strip: every CSL's latest visibility score as one
-          // horizontal bar, sorted best-first — the thing you actually want
-          // on opening the tab (which listing is doing best right now)
-          // without expanding a single card. A CSL with no history yet still
-          // gets a row (0-width bar, "no data"), so the strip's listing
-          // order always matches the cards below it one-to-one.
-          const withScore = reports.map((r) => {
-            const days = (r.overview && r.overview.days) || [];
-            const latest = days.length ? days[days.length - 1].visibility : null;
-            return { title: r.title, score: latest };
-          });
-          const maxScore = Math.max(10, ...withScore.map((r) => r.score || 0));
-          const glance = withScore.slice().sort((a, b) => (b.score ?? -1) - (a.score ?? -1)).map((r) => `
-            <div class="cslbar-row">
-              <span class="cslbar-lbl">${esc(r.title)}</span>
-              <div class="cslbar-track"><div class="cslbar-fill" style="width:${r.score != null ? Math.max(2, (r.score / maxScore) * 100).toFixed(1) : 0}%;"></div></div>
-              <span class="cslbar-val">${r.score != null ? r.score.toFixed(1) : 'no data'}</span>
-            </div>`).join('');
-
-          const cards = reports.map((r) => {
-            if (!r.keywordCount) {
-              return `<div class="chartbox"><h4>${esc(r.title)}</h4><p class="hint">No keywords matched to this listing yet — a check needs to actually surface a match against this title, or tag a keyword to it directly under Settings → Tag keywords to a CSL.</p></div>`;
-            }
+          // Split into listings with an actual keyword set (scored, sorted
+          // best-first — same order the glance leaderboard uses, so the two
+          // never disagree) and ones still waiting on a first match or a
+          // manual tag. The latter used to render as N separate flat boxes
+          // interleaved with real cards, which is the clutter this fixes —
+          // they're folded into one compact, collapsed card at the bottom.
+          const scored = reports.filter((r) => r.keywordCount).map((r) => {
             const days = (r.overview && r.overview.days) || [];
             const latest = days.length ? days[days.length - 1] : null;
             const prev = days.length > 1 ? days[days.length - 2] : null;
+            const buckets = { top10: 0, top30: 0, top100: 0, unranked: 0 };
+            for (const t of (r.trends || [])) {
+              if (t.position == null) buckets.unranked++;
+              else if (t.position <= 10) buckets.top10++;
+              else if (t.position <= 30) buckets.top30++;
+              else buckets.top100++;
+            }
+            return { r, days, latest, prev, buckets };
+          }).sort((a, b) => (b.latest ? b.latest.visibility : -1) - (a.latest ? a.latest.visibility : -1));
+          const pending = reports.filter((r) => !r.keywordCount);
+
+          // Leaderboard strip: full name on its own line above a thin bar,
+          // never truncated (a long CSL title used to get clipped mid-word
+          // in a fixed label column) — rank number on the left so "which
+          // listing is winning" reads in one glance down the page.
+          const maxScore = Math.max(10, ...scored.map((s) => s.latest.visibility));
+          const glance = scored.map((s, i) => `
+            <div class="cslrank-row">
+              <span class="cslrank-no">${i + 1}</span>
+              <div class="cslrank-main">
+                <div class="cslrank-top"><span class="cslrank-name">${esc(s.r.title)}</span><span class="cslrank-val">${s.latest.visibility.toFixed(1)}</span></div>
+                <div class="cslbar-track"><div class="cslbar-fill" style="width:${Math.max(2, (s.latest.visibility / maxScore) * 100).toFixed(1)}%;"></div></div>
+              </div>
+            </div>`).join('');
+
+          const cards = scored.map(({ r, days, latest, prev, buckets }) => {
             const compSeries = (r.competitors || [])
               .filter((c) => c.overview && (c.overview.days || []).length)
               .map((c, idx) => ({ label: c.title || 'Competitor', color: COMPARE_COLORS[(idx + 1) % COMPARE_COLORS.length], days: c.overview.days }));
@@ -4011,16 +4029,6 @@ ai photo enhancer"></textarea>
                 <td>${t.best != null ? `#${t.best}` : '–'}</td>
                 <td>${deltaCell(t)}</td>
               </tr>`).join('');
-            // Rank-bucket shape for just this CSL's keywords — Top 10 / Top
-            // 30 / Top 100 / unranked counts, so "how is this listing doing"
-            // has a quick shape to read even before opening the trend chart.
-            const buckets = { top10: 0, top30: 0, top100: 0, unranked: 0 };
-            for (const t of (r.trends || [])) {
-              if (t.position == null) buckets.unranked++;
-              else if (t.position <= 10) buckets.top10++;
-              else if (t.position <= 30) buckets.top30++;
-              else buckets.top100++;
-            }
             return `<details class="chartbox cslcard">
               <summary>
                 <div class="cslcard-head">
@@ -4030,14 +4038,14 @@ ai photo enhancer"></textarea>
                     ${days.length >= 2 ? sparkHigh(days.map((d) => d.visibility)) : ''}
                   </div>
                 </div>
-              </summary>
-              <div class="cslcard-body">
                 <div class="bucketrow">
                   <span class="bchip" style="background:${BUCKET_COLORS[0]};color:#fff;">Top 10: ${buckets.top10}</span>
                   <span class="bchip" style="background:${BUCKET_COLORS[2]};color:#fff;">Top 30: ${buckets.top30}</span>
                   <span class="bchip" style="background:${BUCKET_COLORS[4]};color:#fff;">Top 100: ${buckets.top100}</span>
                   <span class="bchip" style="background:${BUCKET_COLORS[6]};color:var(--ink);">Unranked: ${buckets.unranked}</span>
                 </div>
+              </summary>
+              <div class="cslcard-body">
                 ${days.length ? visChart(days, [], [], compSeries, chartWidth(700)) : `<p class="hint">Not enough check history yet for this listing's visibility trend.</p>`}
                 <div class="table-wrap" style="margin-top:10px;"><table>
                   <thead><tr><th>Keyword</th><th>Rank</th><th>Best</th><th>Δ</th></tr></thead>
@@ -4046,10 +4054,26 @@ ai photo enhancer"></textarea>
               </div>
             </details>`;
           }).join('');
+
+          const pendingCard = pending.length ? `<details class="chartbox cslcard cslpending">
+            <summary>
+              <div class="cslcard-head">
+                <div class="cslcard-title">${pending.length} listing${pending.length === 1 ? '' : 's'} waiting on a first match <span class="pill cc">0 keywords yet</span></div>
+              </div>
+            </summary>
+            <div class="cslcard-body">
+              <p class="hint" style="margin:0 0 8px;">A check needs to actually surface a match against the title below, or tag a keyword to it directly under Settings → Tag keywords to a CSL.</p>
+              <ul style="margin:0;padding-left:18px;font-size:13.5px;">
+                ${pending.map((r) => `<li>${esc(r.title)}</li>`).join('')}
+              </ul>
+            </div>
+          </details>` : '';
+
           return `
           <div class="section-head"><h2>Listings</h2><p class="hint">Which keywords rank under each Custom Store Listing, their current/best rank, and how that listing compares against your linked competitors on those same terms.</p></div>
           ${glance ? `<div class="chartbox cslglance"><h4>At a glance — visibility by listing</h4>${glance}</div>` : ''}
-          ${cards}`;
+          ${cards}
+          ${pendingCard}`;
         };
 
         const bySection = {
