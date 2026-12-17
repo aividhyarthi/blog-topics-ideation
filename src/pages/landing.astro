@@ -175,7 +175,12 @@ const softwareAppJsonLd = {
       table.cmp td:first-child, table.cmp th:first-child { font-weight: 700; color: var(--muted); white-space: nowrap; }
       table.cmp .us { background: #f6f5ff; }
       table.cmp th.us { color: var(--pink); background: #ece9fe; }
-      table.cmp td.muted-cell { color: var(--muted); }
+      table.cmp td.muted-cell { color: var(--muted); font-size: 13px; }
+      table.cmp td:first-child { font-weight: 600; color: var(--ink); white-space: normal; font-size: 13.5px; }
+      .cm { display: inline-block; font-weight: 800; margin-right: 4px; }
+      .cm.y { color: var(--ok); }
+      .cm.p { color: var(--warn, #c98a00); }
+      .cm.n { color: var(--muted); }
       .cmp-foot { text-align: center; color: var(--muted); font-size: 14px; margin: 18px auto 0; max-width: 62ch; }
       .cmp-scrollhint { display: none; text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
       @media (max-width: 760px) { .cmp-scrollhint { display: block; } }
@@ -235,7 +240,7 @@ const softwareAppJsonLd = {
         </div>
       </section>
       <div class="logostrip">
-        <p class="lbl">Keywords tracked for apps from</p>
+        <p class="lbl">Our Trusted Partners</p>
         <div class="logorow">
           <div class="litem"><img src="/logos/toi.png" alt="" width="28" height="28" loading="lazy" /><span>TOI</span></div>
           <div class="litem"><img src="/logos/cred.png" alt="" width="28" height="28" loading="lazy" /><span>CRED</span></div>
@@ -253,8 +258,8 @@ const softwareAppJsonLd = {
     <div class="band" id="features">
       <div class="wrap">
         <div class="sec-head">
-          <h2>Two tools, one subscription</h2>
-          <p>Track where you stand, then find out why, without switching between five dashboards.</p>
+          <h2>Everything you need to win on the store, one subscription</h2>
+          <p>Track where you stand, find out why it moved, and fix the actual problem, without switching between five dashboards.</p>
         </div>
         <div class="feats">
           <div class="feat">
@@ -269,8 +274,23 @@ const softwareAppJsonLd = {
           </div>
           <div class="feat">
             <div class="ico"><Icon name="radar" size={22} /></div>
-            <h3>Competitor watch</h3>
-            <p>Track rivals on the same keywords, see who holds #1 for each term, and compare review health side by side to find the gaps your listing copy can't close.</p>
+            <h3>Compare</h3>
+            <p>Track rivals on the same keywords, see who holds #1 for each term, and spot where a competitor is ahead on terms you both target.</p>
+          </div>
+          <div class="feat">
+            <div class="ico"><Icon name="layers" size={22} /></div>
+            <h3>Listings (CSL)</h3>
+            <p>Run a Custom Store Listing for a festive offer or a specific audience? See exactly which keywords rank under it, their best rank, and how that listing stacks up against your competitors on the same terms.</p>
+          </div>
+          <div class="feat">
+            <div class="ico"><Icon name="bulb" size={22} /></div>
+            <h3>Insights</h3>
+            <p>The "why" behind every move. A title change measured before vs after, a competitor pulling ahead flagged as a listing problem or a product one, failed checks called out instead of shown as "not ranking."</p>
+          </div>
+          <div class="feat">
+            <div class="ico"><Icon name="star" size={22} /></div>
+            <h3>Review &amp; rating health</h3>
+            <p>A rising 1-2★ share shows up before it drags your average down. Weekly scans of up to 2,000 reviews give you a real star breakdown, not just a thin daily sample.</p>
           </div>
         </div>
       </div>
@@ -286,7 +306,7 @@ const softwareAppJsonLd = {
         <table class="cmp">
           <thead>
             <tr>
-              <th>&nbsp;</th>
+              <th>Feature</th>
               <th class="us">{BRAND}</th>
               <th>AppTweak</th>
               <th>AppRadar</th>
@@ -295,37 +315,79 @@ const softwareAppJsonLd = {
           </thead>
           <tbody>
             <tr>
-              <td>Built for</td>
-              <td class="us">Daily rank tracking + ASO audit, for one app or a small team</td>
-              <td class="muted-cell">Full ASO + app marketing intelligence suite</td>
-              <td class="muted-cell">All-in-one app growth platform (ASO, PR, reviews)</td>
-              <td class="muted-cell">Market intelligence &amp; competitive analytics at scale</td>
+              <td>Daily keyword rank tracking, Google Play + App Store</td>
+              <td class="us"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm y">✓</span></td>
             </tr>
             <tr>
-              <td>Getting started</td>
-              <td class="us">Self-serve signup, trial starts in minutes</td>
-              <td class="muted-cell">Demo / sales-led onboarding for most plans</td>
-              <td class="muted-cell">Guided onboarding across several modules</td>
-              <td class="muted-cell">Enterprise sales process, custom contracts</td>
+              <td>Keyword discovery — every term you already rank for</td>
+              <td class="us"><span class="cm y">✓</span> up to 2,000 keywords/app</td>
+              <td class="muted-cell"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm y">✓</span></td>
             </tr>
             <tr>
-              <td>Pricing</td>
-              <td class="us">Simple, transparent plans</td>
-              <td class="muted-cell">Tiered, typically quote-based</td>
-              <td class="muted-cell">Tiered, scales with modules used</td>
-              <td class="muted-cell">Enterprise, usually custom-quoted</td>
+              <td>ASO audit score + AI-rewritten title &amp; description, from your live listing</td>
+              <td class="us"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm p">~</span> manual optimization tools</td>
+              <td class="muted-cell"><span class="cm p">~</span> manual optimization tools</td>
+              <td class="muted-cell"><span class="cm n">✕</span> not a focus</td>
             </tr>
             <tr>
-              <td>Best for</td>
-              <td class="us">An app owner or small ASO team who wants rank + audit, not a whole platform</td>
-              <td class="muted-cell">Agencies and larger teams needing the full suite</td>
-              <td class="muted-cell">Teams wanting one platform for growth beyond ranking</td>
-              <td class="muted-cell">Market research and competitive intelligence at scale</td>
+              <td>Side-by-side competitor keyword comparison</td>
+              <td class="us"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm p">~</span> as market data, not head-to-head</td>
+            </tr>
+            <tr>
+              <td>Custom Store Listing (CSL) visibility vs. competitors</td>
+              <td class="us"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm n">✕</span> not a focus</td>
+              <td class="muted-cell"><span class="cm n">✕</span> not a focus</td>
+              <td class="muted-cell"><span class="cm n">✕</span> not a focus</td>
+            </tr>
+            <tr>
+              <td>Review &amp; rating health (1-2★ trend, weekly scan)</td>
+              <td class="us"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm p">~</span> basic review monitoring</td>
+              <td class="muted-cell"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm n">✕</span> not a focus</td>
+            </tr>
+            <tr>
+              <td>Log an ASO experiment or paid push, see before/after impact</td>
+              <td class="us"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm p">~</span> reporting, not built around this</td>
+              <td class="muted-cell"><span class="cm p">~</span> reporting, not built around this</td>
+              <td class="muted-cell"><span class="cm n">✕</span> not a focus</td>
+            </tr>
+            <tr>
+              <td>Rank-drop alerts + daily email report</td>
+              <td class="us"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm p">~</span> market-level alerts only</td>
+            </tr>
+            <tr>
+              <td>Self-serve signup — trial starts in minutes, no sales call</td>
+              <td class="us"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm n">✕</span> demo/sales-led for most plans</td>
+              <td class="muted-cell"><span class="cm p">~</span> some self-serve tiers</td>
+              <td class="muted-cell"><span class="cm n">✕</span> enterprise sales process</td>
+            </tr>
+            <tr>
+              <td>Simple, published pricing</td>
+              <td class="us"><span class="cm y">✓</span></td>
+              <td class="muted-cell"><span class="cm n">✕</span> typically quote-based</td>
+              <td class="muted-cell"><span class="cm p">~</span> tiered, scales with modules</td>
+              <td class="muted-cell"><span class="cm n">✕</span> usually custom-quoted</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="cmp-foot">If you need the full market-intelligence suite, those tools do more. If you just want to know exactly where you rank, every day, without the rest, that's what {BRAND} is built for.</p>
+      <p class="cmp-foot">AppTweak, AppRadar and Sensor Tower are real, capable tools, built as broad market-intelligence suites for agencies and enterprises. {BRAND} is built around the handful of things that actually move your rank day to day, with a self-serve trial instead of a sales call.</p>
     </div>
 
     <div class="wrap">
