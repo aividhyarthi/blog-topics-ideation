@@ -112,6 +112,28 @@ const softwareAppJsonLd = {
       .row .pos { font-variant-numeric: tabular-nums; font-weight: 700; }
       .row .dl { font-size: 11px; font-weight: 700; }
 
+      /* Purely decorative, CSS-only background texture behind the hero —
+         no fabricated stats or logos, just visual depth so the top of the
+         page doesn't read as flat text-on-white. */
+      .hero-wrap { position: relative; overflow: hidden; }
+      .hero-glow { position: absolute; top: -220px; right: -160px; width: 560px; height: 560px; border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, rgba(99,102,241,0.16), rgba(99,102,241,0) 70%); pointer-events: none; z-index: 0; }
+      .hero-glow.b { top: 160px; left: -220px; width: 460px; height: 460px;
+        background: radial-gradient(circle at 60% 40%, rgba(10,138,95,0.12), rgba(10,138,95,0) 70%); }
+      .hero, .cmpband { position: relative; z-index: 1; }
+
+      .statchips { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+      .statchip { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; }
+      .statchip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); display: block; flex: none; }
+
+      .logostrip { padding: 10px 0 46px; }
+      .logostrip .lbl { text-align: center; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 20px; }
+      .logorow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 34px 46px; }
+      .logorow .litem { display: flex; align-items: center; gap: 9px; opacity: 0.72; filter: grayscale(1); transition: opacity .15s, filter .15s; }
+      .logorow .litem:hover { opacity: 1; filter: grayscale(0); }
+      .logorow img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+      .logorow span { font-size: 14.5px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+
       .band { background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 54px 0; }
       .sec-head { text-align: center; max-width: 62ch; margin: 0 auto 36px; }
       .sec-head h2 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 10px; }
@@ -144,6 +166,20 @@ const softwareAppJsonLd = {
       .pcard .pm { font-size: 12px; color: var(--muted); }
       .seeall { text-align: center; margin-top: 26px; }
 
+      .cmpband { padding: 58px 0; }
+      .cmp-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(20,20,40,0.04); }
+      table.cmp { border-collapse: collapse; width: 100%; min-width: 640px; }
+      table.cmp th, table.cmp td { text-align: left; padding: 14px 16px; vertical-align: top; border-bottom: 1px solid var(--line); font-size: 14px; }
+      table.cmp thead th { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--bg); }
+      table.cmp tbody tr:last-child td { border-bottom: none; }
+      table.cmp td:first-child, table.cmp th:first-child { font-weight: 700; color: var(--muted); white-space: nowrap; }
+      table.cmp .us { background: #f6f5ff; }
+      table.cmp th.us { color: var(--pink); background: #ece9fe; }
+      table.cmp td.muted-cell { color: var(--muted); }
+      .cmp-foot { text-align: center; color: var(--muted); font-size: 14px; margin: 18px auto 0; max-width: 62ch; }
+      .cmp-scrollhint { display: none; text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+      @media (max-width: 760px) { .cmp-scrollhint { display: block; } }
+
       .final { text-align: center; padding: 62px 0 70px; }
       .final h2 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 10px; }
       .final p { color: var(--muted); margin: 0 0 22px; font-size: 16px; }
@@ -151,7 +187,9 @@ const softwareAppJsonLd = {
   </head>
   <body>
     <SiteHeader active="features" />
-    <div class="wrap">
+    <div class="wrap hero-wrap">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-glow b" aria-hidden="true"></div>
       <section class="hero">
         <div>
           <span class="eyebrow">The app ranking &amp; ASO audit tool &middot; Google Play + Apple App Store</span>
@@ -166,6 +204,12 @@ const softwareAppJsonLd = {
             <a class="btn ghost" href="/blog" style="font-weight:700;">Read the ASO guides →</a>
           </div>
           <div class="trialnote">Full access for {TRIAL_DAYS} days · no card needed to start</div>
+          <div class="statchips">
+            <span class="statchip"><span class="dot"></span>Google Play + App Store</span>
+            <span class="statchip"><span class="dot"></span>Daily automatic checks</span>
+            <span class="statchip"><span class="dot"></span>Up to 2,000 keywords per app</span>
+            <span class="statchip"><span class="dot"></span>No sales call to get started</span>
+          </div>
         </div>
 
         <div class="mock" aria-hidden="true">
@@ -190,6 +234,20 @@ const softwareAppJsonLd = {
           </div>
         </div>
       </section>
+      <div class="logostrip">
+        <p class="lbl">Keywords tracked for apps from</p>
+        <div class="logorow">
+          <div class="litem"><img src="/logos/toi.png" alt="" width="28" height="28" loading="lazy" /><span>TOI</span></div>
+          <div class="litem"><img src="/logos/cred.png" alt="" width="28" height="28" loading="lazy" /><span>CRED</span></div>
+          <div class="litem"><img src="/logos/kuvera.png" alt="" width="28" height="28" loading="lazy" /><span>Kuvera</span></div>
+          <div class="litem"><img src="/logos/cars24.png" alt="" width="28" height="28" loading="lazy" /><span>Cars24</span></div>
+          <div class="litem"><img src="/logos/carinfo.png" alt="" width="28" height="28" loading="lazy" /><span>CarInfo</span></div>
+          <div class="litem"><img src="/logos/bikeinfo.png" alt="" width="28" height="28" loading="lazy" /><span>BikeInfo</span></div>
+          <div class="litem"><img src="/logos/insure24.png" alt="" width="28" height="28" loading="lazy" /><span>Insure24</span></div>
+          <div class="litem"><img src="/logos/fastag.png" alt="" width="28" height="28" loading="lazy" /><span>FASTag</span></div>
+          <div class="litem"><img src="/logos/rtochallan.png" alt="" width="28" height="28" loading="lazy" /><span>RTO Challan</span></div>
+        </div>
+      </div>
     </div>
 
     <div class="band" id="features">
@@ -216,6 +274,58 @@ const softwareAppJsonLd = {
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="wrap cmpband">
+      <div class="sec-head">
+        <h2>Built only for ranking and ASO, not a whole market-intelligence suite</h2>
+        <p>AppTweak, AppRadar and Sensor Tower are broad, enterprise-oriented platforms covering market intelligence, creatives, PR and more. {BRAND} does one job well: tell you exactly where you rank and why, with a self-serve trial instead of a sales call.</p>
+      </div>
+      <p class="cmp-scrollhint">↔ Swipe to see all columns</p>
+      <div class="cmp-table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>&nbsp;</th>
+              <th class="us">{BRAND}</th>
+              <th>AppTweak</th>
+              <th>AppRadar</th>
+              <th>Sensor Tower</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Built for</td>
+              <td class="us">Daily rank tracking + ASO audit, for one app or a small team</td>
+              <td class="muted-cell">Full ASO + app marketing intelligence suite</td>
+              <td class="muted-cell">All-in-one app growth platform (ASO, PR, reviews)</td>
+              <td class="muted-cell">Market intelligence &amp; competitive analytics at scale</td>
+            </tr>
+            <tr>
+              <td>Getting started</td>
+              <td class="us">Self-serve signup, trial starts in minutes</td>
+              <td class="muted-cell">Demo / sales-led onboarding for most plans</td>
+              <td class="muted-cell">Guided onboarding across several modules</td>
+              <td class="muted-cell">Enterprise sales process, custom contracts</td>
+            </tr>
+            <tr>
+              <td>Pricing</td>
+              <td class="us">Simple, transparent plans</td>
+              <td class="muted-cell">Tiered, typically quote-based</td>
+              <td class="muted-cell">Tiered, scales with modules used</td>
+              <td class="muted-cell">Enterprise, usually custom-quoted</td>
+            </tr>
+            <tr>
+              <td>Best for</td>
+              <td class="us">An app owner or small ASO team who wants rank + audit, not a whole platform</td>
+              <td class="muted-cell">Agencies and larger teams needing the full suite</td>
+              <td class="muted-cell">Teams wanting one platform for growth beyond ranking</td>
+              <td class="muted-cell">Market research and competitive intelligence at scale</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-foot">If you need the full market-intelligence suite, those tools do more. If you just want to know exactly where you rank, every day, without the rest, that's what {BRAND} is built for.</p>
     </div>
 
     <div class="wrap">
