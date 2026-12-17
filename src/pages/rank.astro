@@ -191,6 +191,32 @@ const limitsText = product && plan
       .legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; font-size: 11px; color: var(--muted); }
       .legend .li { display: flex; align-items: center; gap: 5px; }
       .legend .sw { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+      /* --- Listings (CSL) tab: collapsible per-CSL cards + the "at a
+         glance" comparison strip above them. Each card is a native
+         <details> (same zero-JS collapse pattern as Settings' "Advanced
+         settings"), so a long list of CSLs stays a short page by default —
+         only the summary row (title, keyword count, visibility + trend)
+         always shows; the chart and keyword table are a click away. */
+      .cslcard { padding: 0; margin-bottom: 12px; }
+      .cslcard > summary { cursor: pointer; list-style: none; padding: 12px 14px; }
+      .cslcard > summary::-webkit-details-marker { display: none; }
+      .cslcard-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+      .cslcard-head::before { content: '▸ '; color: var(--muted); font-size: 12px; }
+      .cslcard[open] .cslcard-head::before { content: '▾ '; }
+      .cslcard-title { font-size: 13.5px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+      .cslcard-stats { display: flex; align-items: center; gap: 12px; }
+      .cslcard-stats .tile { border: none; padding: 0; background: none; min-width: auto; }
+      .cslcard-body { padding: 0 14px 12px; border-top: 1px solid var(--line); margin-top: 2px; padding-top: 12px; }
+      .bucketrow { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+      .bchip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+
+      .cslglance { margin-bottom: 16px; }
+      .cslbar-row { display: grid; grid-template-columns: 140px 1fr 56px; align-items: center; gap: 10px; margin-top: 8px; }
+      .cslbar-lbl { font-size: 12.5px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cslbar-track { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+      .cslbar-fill { height: 100%; background: var(--ok); border-radius: 999px; }
+      .cslbar-val { font-size: 12px; font-weight: 700; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
       /* --- Daily Snapshot: a framed, screenshot-sized card for sharing
          outside the tool (WhatsApp/Slack report groups) --- */
       .insight { padding: 10px 0 10px 12px; border-left: 3px solid var(--line); border-top: 1px solid var(--bg); }
@@ -1106,6 +1132,28 @@ ai photo enhancer"></textarea>
         return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
           <path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
           <circle cx="${x(last.i).toFixed(1)}" cy="${y(last.p).toFixed(1)}" r="2.6" fill="var(--ink)"/>
+        </svg>`;
+      }
+
+      // Same shape as spark(), for a HIGH-is-good metric (visibility score)
+      // instead of rank's low-is-good — the only difference is which way the
+      // y-axis points, so a glance at either sparkline reads "up is better"
+      // the same way, without the reader having to remember which metric
+      // flips the convention.
+      function sparkHigh(history) {
+        const pts = history.map((p, i) => ({ p, i })).filter((x) => x.p != null);
+        if (pts.length < 2) return '<span class="who">—</span>';
+        const w = 110, h = 26, pad = 3;
+        const min = Math.min(...pts.map((x) => x.p));
+        const max = Math.max(...pts.map((x) => x.p));
+        const span = Math.max(1, max - min);
+        const x = (i) => pad + (i / Math.max(1, history.length - 1)) * (w - 2 * pad);
+        const y = (p) => pad + (h - 2 * pad) - ((p - min) / span) * (h - 2 * pad); // top = best (highest) value
+        const d = pts.map((pt, j) => `${j ? 'L' : 'M'}${x(pt.i).toFixed(1)},${y(pt.p).toFixed(1)}`).join(' ');
+        const last = pts[pts.length - 1];
+        return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+          <path d="${d}" fill="none" stroke="var(--ok)" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="${x(last.i).toFixed(1)}" cy="${y(last.p).toFixed(1)}" r="2.6" fill="var(--ok)"/>
         </svg>`;
       }
 
@@ -3927,10 +3975,32 @@ ai photo enhancer"></textarea>
             <div class="section-head"><h2>Listings</h2><p class="hint">Which keywords rank under each Custom Store Listing, their current/best rank, and how that listing compares against your linked competitors on those same terms.</p></div>
             <p class="hint">No CSL titles saved yet — add them under Settings → Custom store listing (CSL) titles to see a report here.</p>`;
           }
+          // "At a glance" strip: every CSL's latest visibility score as one
+          // horizontal bar, sorted best-first — the thing you actually want
+          // on opening the tab (which listing is doing best right now)
+          // without expanding a single card. A CSL with no history yet still
+          // gets a row (0-width bar, "no data"), so the strip's listing
+          // order always matches the cards below it one-to-one.
+          const withScore = reports.map((r) => {
+            const days = (r.overview && r.overview.days) || [];
+            const latest = days.length ? days[days.length - 1].visibility : null;
+            return { title: r.title, score: latest };
+          });
+          const maxScore = Math.max(10, ...withScore.map((r) => r.score || 0));
+          const glance = withScore.slice().sort((a, b) => (b.score ?? -1) - (a.score ?? -1)).map((r) => `
+            <div class="cslbar-row">
+              <span class="cslbar-lbl">${esc(r.title)}</span>
+              <div class="cslbar-track"><div class="cslbar-fill" style="width:${r.score != null ? Math.max(2, (r.score / maxScore) * 100).toFixed(1) : 0}%;"></div></div>
+              <span class="cslbar-val">${r.score != null ? r.score.toFixed(1) : 'no data'}</span>
+            </div>`).join('');
+
           const cards = reports.map((r) => {
             if (!r.keywordCount) {
               return `<div class="chartbox"><h4>${esc(r.title)}</h4><p class="hint">No keywords matched to this listing yet — a check needs to actually surface a match against this title, or tag a keyword to it directly under Settings → Tag keywords to a CSL.</p></div>`;
             }
+            const days = (r.overview && r.overview.days) || [];
+            const latest = days.length ? days[days.length - 1] : null;
+            const prev = days.length > 1 ? days[days.length - 2] : null;
             const compSeries = (r.competitors || [])
               .filter((c) => c.overview && (c.overview.days || []).length)
               .map((c, idx) => ({ label: c.title || 'Competitor', color: COMPARE_COLORS[(idx + 1) % COMPARE_COLORS.length], days: c.overview.days }));
@@ -3941,17 +4011,44 @@ ai photo enhancer"></textarea>
                 <td>${t.best != null ? `#${t.best}` : '–'}</td>
                 <td>${deltaCell(t)}</td>
               </tr>`).join('');
-            return `<div class="chartbox">
-              <h4>${esc(r.title)} <span class="hint" style="display:inline;">— ${r.keywordCount} keyword${r.keywordCount === 1 ? '' : 's'}</span></h4>
-              ${r.overview && (r.overview.days || []).length ? visChart(r.overview.days, [], [], compSeries, chartWidth(700)) : `<p class="hint">Not enough check history yet for this listing's visibility trend.</p>`}
-              <div class="table-wrap" style="margin-top:10px;"><table>
-                <thead><tr><th>Keyword</th><th>Rank</th><th>Best</th><th>Δ</th></tr></thead>
-                <tbody>${rows}</tbody>
-              </table></div>
-            </div>`;
+            // Rank-bucket shape for just this CSL's keywords — Top 10 / Top
+            // 30 / Top 100 / unranked counts, so "how is this listing doing"
+            // has a quick shape to read even before opening the trend chart.
+            const buckets = { top10: 0, top30: 0, top100: 0, unranked: 0 };
+            for (const t of (r.trends || [])) {
+              if (t.position == null) buckets.unranked++;
+              else if (t.position <= 10) buckets.top10++;
+              else if (t.position <= 30) buckets.top30++;
+              else buckets.top100++;
+            }
+            return `<details class="chartbox cslcard">
+              <summary>
+                <div class="cslcard-head">
+                  <div class="cslcard-title">${esc(r.title)} <span class="pill cc">${r.keywordCount} keyword${r.keywordCount === 1 ? '' : 's'}</span></div>
+                  <div class="cslcard-stats">
+                    ${tileHtml('Visibility', latest ? latest.visibility : null, prev ? prev.visibility : null, true)}
+                    ${days.length >= 2 ? sparkHigh(days.map((d) => d.visibility)) : ''}
+                  </div>
+                </div>
+              </summary>
+              <div class="cslcard-body">
+                <div class="bucketrow">
+                  <span class="bchip" style="background:${BUCKET_COLORS[0]};color:#fff;">Top 10: ${buckets.top10}</span>
+                  <span class="bchip" style="background:${BUCKET_COLORS[2]};color:#fff;">Top 30: ${buckets.top30}</span>
+                  <span class="bchip" style="background:${BUCKET_COLORS[4]};color:#fff;">Top 100: ${buckets.top100}</span>
+                  <span class="bchip" style="background:${BUCKET_COLORS[6]};color:var(--ink);">Unranked: ${buckets.unranked}</span>
+                </div>
+                ${days.length ? visChart(days, [], [], compSeries, chartWidth(700)) : `<p class="hint">Not enough check history yet for this listing's visibility trend.</p>`}
+                <div class="table-wrap" style="margin-top:10px;"><table>
+                  <thead><tr><th>Keyword</th><th>Rank</th><th>Best</th><th>Δ</th></tr></thead>
+                  <tbody>${rows}</tbody>
+                </table></div>
+              </div>
+            </details>`;
           }).join('');
           return `
           <div class="section-head"><h2>Listings</h2><p class="hint">Which keywords rank under each Custom Store Listing, their current/best rank, and how that listing compares against your linked competitors on those same terms.</p></div>
+          ${glance ? `<div class="chartbox cslglance"><h4>At a glance — visibility by listing</h4>${glance}</div>` : ''}
           ${cards}`;
         };
 
