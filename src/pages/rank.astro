@@ -777,6 +777,7 @@ ai photo enhancer"></textarea>
       const SECTIONS = [
         { id: 'overview', label: 'Overview' },
         { id: 'keywords', label: 'Keywords' },
+        { id: 'csl', label: 'Listings' },
         { id: 'compare', label: 'Compare' },
         { id: 'reviews', label: 'Reviews' },
         { id: 'trends', label: 'Category ranking' },
@@ -3797,6 +3798,14 @@ ai photo enhancer"></textarea>
               <button class="ghost" data-act="save-csl-titles">Save CSL titles</button>
             </div>
           </div>
+          ${(app.cslTitles || []).length ? `<div class="settings-block no-print">
+            <h4>Tag keywords to a CSL</h4>
+            <p class="hint" style="margin:0 0 8px;">Feeds the <b>Listings</b> tab's per-CSL report. A keyword shows up there automatically once a check actually matches it to a CSL title above — use this to declare one ahead of that (a keyword you just added for a listing, or one that may never surface a hit but is still meant for it). One pair per line: <code>keyword | CSL title</code>, title must match one you saved above exactly.</p>
+            <textarea data-role="cslkwtext" placeholder="One 'keyword | CSL title' pair per line, e.g.&#10;diwali offer | ${esc((app.cslTitles || [])[0] || 'Your CSL title')}">${esc(Object.entries(app.cslKeywordTags || {}).map(([k, v]) => `${k} | ${v}`).join('\n'))}</textarea>
+            <div class="row" style="margin-top:8px;">
+              <button class="ghost" data-act="save-csl-kw-tags">Save CSL keyword tags</button>
+            </div>
+          </div>` : ''}
           <div class="settings-block no-print">
             <h4>Daily email report</h4>
             <p class="hint" style="margin:0 0 8px;">Comma-separated email addresses — everyone on this list gets a daily rank report for this app, right after each automatic check. Leave blank to turn it off.</p>
@@ -3903,12 +3912,56 @@ ai photo enhancer"></textarea>
           </div>
           </details>`;
 
+        // Per-CSL visibility report — which keywords rank under each named
+        // Custom Store Listing (see cslKeywordList server-side: observed
+        // matchedTitle hits unioned with manually tagged keywords, see the
+        // Settings textarea above), that keyword set's own visibility trend,
+        // and the same keyword set run against every linked competitor so a
+        // CSL's standing reads against competition, not just in isolation.
+        // Reuses visChart exactly as Overview's own visibility chart does —
+        // app.cslReports[i].overview.days is the same OverviewDay[] shape.
+        const sectionCslFn = () => {
+          const reports = app.cslReports || [];
+          if (!(app.cslTitles || []).length) {
+            return `
+            <div class="section-head"><h2>Listings</h2><p class="hint">Which keywords rank under each Custom Store Listing, their current/best rank, and how that listing compares against your linked competitors on those same terms.</p></div>
+            <p class="hint">No CSL titles saved yet — add them under Settings → Custom store listing (CSL) titles to see a report here.</p>`;
+          }
+          const cards = reports.map((r) => {
+            if (!r.keywordCount) {
+              return `<div class="chartbox"><h4>${esc(r.title)}</h4><p class="hint">No keywords matched to this listing yet — a check needs to actually surface a match against this title, or tag a keyword to it directly under Settings → Tag keywords to a CSL.</p></div>`;
+            }
+            const compSeries = (r.competitors || [])
+              .filter((c) => c.overview && (c.overview.days || []).length)
+              .map((c, idx) => ({ label: c.title || 'Competitor', color: COMPARE_COLORS[(idx + 1) % COMPARE_COLORS.length], days: c.overview.days }));
+            const rows = (r.trends || []).slice().sort((a, b) => (a.position ?? 999) - (b.position ?? 999)).map((t) => `
+              <tr>
+                <td>${esc(t.keyword)}</td>
+                <td>${posCell(t, app)}</td>
+                <td>${t.best != null ? `#${t.best}` : '–'}</td>
+                <td>${deltaCell(t)}</td>
+              </tr>`).join('');
+            return `<div class="chartbox">
+              <h4>${esc(r.title)} <span class="hint" style="display:inline;">— ${r.keywordCount} keyword${r.keywordCount === 1 ? '' : 's'}</span></h4>
+              ${r.overview && (r.overview.days || []).length ? visChart(r.overview.days, [], [], compSeries, chartWidth(700)) : `<p class="hint">Not enough check history yet for this listing's visibility trend.</p>`}
+              <div class="table-wrap" style="margin-top:10px;"><table>
+                <thead><tr><th>Keyword</th><th>Rank</th><th>Best</th><th>Δ</th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table></div>
+            </div>`;
+          }).join('');
+          return `
+          <div class="section-head"><h2>Listings</h2><p class="hint">Which keywords rank under each Custom Store Listing, their current/best rank, and how that listing compares against your linked competitors on those same terms.</p></div>
+          ${cards}`;
+        };
+
         const bySection = {
           overview: sectionOverviewFn, insights: sectionInsightsFn, keywords: sectionKeywordsMergedFn, coverage: sectionCoverageFn,
+          csl: sectionCslFn,
           compare: sectionCompareFn, reviews: sectionReviewsFn, trends: sectionTrendsFn, settings: sectionSettingsFn,
         };
         const body = printAll
-          ? [sectionOverviewFn(), sectionKeywordsFn(), sectionCoverageFn(), sectionCompareFn(), sectionReviewsFn(), sectionTrendsFn()].join('<hr style="border:none;border-top:1px solid #ddd;margin:20px 0;">')
+          ? [sectionOverviewFn(), sectionKeywordsFn(), sectionCoverageFn(), sectionCslFn(), sectionCompareFn(), sectionReviewsFn(), sectionTrendsFn()].join('<hr style="border:none;border-top:1px solid #ddd;margin:20px 0;">')
           : (bySection[currentSection] || sectionOverviewFn)();
 
         return `
@@ -3929,6 +3982,7 @@ ai photo enhancer"></textarea>
         if (id === 'keywords') return (app.coverageKeywords || []).length || (app.keywords || []).length || '';
         if (id === 'coverage') return (app.coverageKeywords || []).length || '';
         if (id === 'compare') return comparableApps(app).length || '';
+        if (id === 'csl') return (app.cslTitles || []).length || '';
         return '';
       }
 
@@ -4095,7 +4149,7 @@ ai photo enhancer"></textarea>
         'pdf', 'close-addapp-modal', 'close-kwmodal', 'dismiss-discover',
         'save-kw', 'save-kw-only', 'save-coverage', 'save-report-emails', 'save-alert',
         'add-competitor', 'remove-competitor', 'save-annotation', 'remove-annotation',
-        'save-quality-metrics', 'save-csl-titles',
+        'save-quality-metrics', 'save-csl-titles', 'save-csl-kw-tags',
       ]);
       const READONLY_SAFE_ROLES = new Set([
         'kwtext', 'covtext', 'report-emails', 'alert-select', 'quality-metrics-input',
@@ -4556,6 +4610,16 @@ ai photo enhancer"></textarea>
             showToast(saved && saved.cslTitles && saved.cslTitles.length
               ? `Saved ${saved.cslTitles.length} custom store listing title${saved.cslTitles.length === 1 ? '' : 's'} — the next check for each keyword will label a match against these.`
               : 'CSL titles cleared.');
+            return data;
+          });
+          return;
+        }
+        if (act === 'save-csl-kw-tags') {
+          withBusy(btn, 'Saving…', async () => {
+            const data = await api({ action: 'set-csl-keyword-tags', key, tags: card.querySelector('[data-role="cslkwtext"]').value });
+            const saved = data.apps.find((a) => a.key === key);
+            const n = saved && saved.cslKeywordTags ? Object.keys(saved.cslKeywordTags).length : 0;
+            showToast(n ? `Saved ${n} keyword tag${n === 1 ? '' : 's'} — the Listings tab now includes them.` : 'CSL keyword tags cleared.');
             return data;
           });
           return;

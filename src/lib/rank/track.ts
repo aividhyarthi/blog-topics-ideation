@@ -117,6 +117,37 @@ export function keywordTrends(app: TrackedApp, snapshots: RankSnapshot[], histor
   });
 }
 
+/**
+ * Which keywords belong to a given Custom Store Listing (CSL), for the CSL
+ * visibility report — the union of two sources: OBSERVED (the store search
+ * actually matched this app under that title for the keyword at some point
+ * in the window, see KeywordRank.matchedTitle) and DECLARED (manually
+ * tagged via TrackedApp.cslKeywordTags, for a keyword that hasn't surfaced
+ * a match yet, or never will but is still targeted at that listing).
+ * Scans the app's full keyword universe (daily + coverage) against every
+ * recent snapshot, not just the latest, since a keyword can rank under a
+ * CSL one day and the main listing another.
+ */
+export function cslKeywordList(app: TrackedApp, snapshots: RankSnapshot[], cslTitle: string, historyDays = 30): string[] {
+  const norm = (s: string) => (s || '').trim().toLowerCase();
+  const target = norm(cslTitle);
+  const universe = Array.from(new Set([...(app.keywords || []), ...(app.coverageKeywords || [])]));
+  const tagged = new Set(
+    Object.entries(app.cslKeywordTags || {})
+      .filter(([, v]) => norm(v) === target)
+      .map(([k]) => norm(k)),
+  );
+  const observed = new Set<string>();
+  for (const snap of snapshots.slice(-historyDays)) {
+    const row = snap.apps.find((a) => a.key === app.key);
+    if (!row) continue;
+    for (const k of row.keywords) {
+      if (k.matchedTitle && norm(k.matchedTitle) === target) observed.add(norm(k.keyword));
+    }
+  }
+  return universe.filter((kw) => tagged.has(norm(kw)) || observed.has(norm(kw)));
+}
+
 /** Chart position trend (same shape logic as keywords, for the top-chart row). */
 export function chartTrend(app: TrackedApp, snapshots: RankSnapshot[], historyDays = 30): {
   chart: string | null; position: number | null; delta: number | null; history: (number | null)[]; dateKeys: string[]; error?: string; depth: number | null;

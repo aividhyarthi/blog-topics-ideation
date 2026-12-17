@@ -82,6 +82,14 @@ export interface TrackedApp {
    * unrecognized title (see KeywordRank.matchedTitle), never to affect
    * ranking itself. */
   cslTitles?: string[];
+  /** Manual keyword → CSL title assignment, for the CSL visibility report
+   * (see cslKeywordList in track.ts). A keyword only shows up under a CSL
+   * once the store has actually matched a search to that title — this lets
+   * an owner declare the intended target before that's happened, or for a
+   * keyword that never surfaces in search but is still meant for that
+   * listing. Keyed by lowercased keyword, value is the CSL title as it
+   * appears in cslTitles. */
+  cslKeywordTags?: Record<string, string>;
   /** Comma-separated email addresses for the daily rank report — sent by the
    * nightly scheduler after this app's check completes. Blank/unset means no
    * report is sent for this app. */

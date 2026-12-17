@@ -7,7 +7,7 @@
 // trial/subscription; all data is scoped to that user and plan limits apply.
 import type { APIRoute } from 'astro';
 import { parseAppInput, fetchAppMeta, backfillDeveloperId, backfillGenreId, refreshListingMeta } from '../../lib/rank/fetch';
-import { keywordTrends, chartTrend, overviewSeries, countsFromBuckets, RANK_BUCKETS, annotationImpact, keywordAnnotationImpact, todayKey, universeSizeSeries, keywordDifficulties, mergeSnapshotSets, curateTopKeywords, parseQualityMetricsInput, snapshotsInRange, listingChanges, positionShiftAround } from '../../lib/rank/track';
+import { keywordTrends, chartTrend, overviewSeries, countsFromBuckets, RANK_BUCKETS, annotationImpact, keywordAnnotationImpact, todayKey, universeSizeSeries, keywordDifficulties, mergeSnapshotSets, curateTopKeywords, parseQualityMetricsInput, snapshotsInRange, listingChanges, positionShiftAround, cslKeywordList } from '../../lib/rank/track';
 import { fetchTrendsSeries, summarizeTrend } from '../../lib/rank/trends';
 import { loadConfig, saveConfig, loadSnapshots, loadSnapshot, loadCoverageSnapshots, loadCoverageSnapshot, loadAsoCache, loadRatingHistory, loadWeeklyReviewScans, loadReviewThemes, loadQualityMetrics, loadListingHistory, loadTrendsCache, saveTrendsCache, mergeQualityMetrics, listConfigBackups, restoreConfigBackup, ConfigReadError } from '../../lib/rank/store';
 import { analyzeReviewThemes } from '../../lib/rank/themes';
@@ -358,6 +358,30 @@ function statePayload(
         // keyword they care about ranks, sorted by volume, regardless of
         // whether it made the cut into the daily-tracked list.
         coverageTrends: covKeywords.length ? keywordTrends(app, rangedMerged || merged, rangedMerged ? rangedMerged.length : 60, covKeywords) : [],
+        // Per-CSL visibility report: for each named Custom Store Listing,
+        // its own keyword set (see cslKeywordList — observed matchedTitle
+        // hits unioned with manual cslKeywordTags), that set's own trend
+        // rows and visibility-score days (reusing keywordTrends/
+        // overviewSeries exactly as the main Overview/Keywords tabs do,
+        // just scoped to a smaller keyword list), plus the SAME keyword
+        // set run against every linked competitor so a CSL's standing can
+        // be read against competition, not just in isolation.
+        cslReports: (app.cslTitles || []).map((title) => {
+          const days = rangedMerged ? rangedMerged.length : 30;
+          const kwList = cslKeywordList(app, rangedMerged || merged, title, days);
+          if (!kwList.length) return { title, keywordCount: 0, trends: [], overview: null, competitors: [] };
+          return {
+            title,
+            keywordCount: kwList.length,
+            trends: keywordTrends(app, rangedMerged || merged, days, kwList),
+            overview: { days: overviewSeries(app, rangedMerged || merged, days, kwList) },
+            competitors: cfg.apps.filter((c) => c.competitorOf === app.key).map((c) => ({
+              key: c.key,
+              title: c.title,
+              overview: { days: overviewSeries(c, rangedMerged || merged, days, kwList) },
+            })),
+          };
+        }),
         // The "why" behind the numbers — see insights.ts. Computed here so
         // it's deterministic and testable rather than assembled in the page's
         // inline script.
@@ -456,7 +480,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     'add-keywords', 'set-keywords', 'set-coverage-keywords', 'add-coverage-keywords', 'set-web-volumes',
     'add-annotation', 'remove-annotation',
     'save-quality-metrics', 'set-report-emails', 'set-alert',
-    'add-app', 'remove-app', 'set-csl-titles',
+    'add-app', 'remove-app', 'set-csl-titles', 'set-csl-keyword-tags',
     'search-trends', // read-only lookup (writes only a shared cache file)
   ]);
   if (t.readOnly && !GUEST_SAFE_ACTIONS.has(action)) {
@@ -911,6 +935,33 @@ export const POST: APIRoute = async ({ request, locals }) => {
       titles.push(title);
     }
     app.cslTitles = titles;
+    saveConfig(cfg, userId);
+    return json({ ok: true, ...statePayload(userId) });
+  }
+
+  if (action === 'set-csl-keyword-tags') {
+    const app = cfg.apps.find((a) => a.key === String(body.key || ''));
+    if (!app) return json({ error: 'App not found.' }, 404);
+    if (t.readOnly && !appAllowed(app.key)) return json({ error: 'That app is not shared with you.' }, 403);
+    // Manually declares which CSL a keyword targets, for the CSL visibility
+    // report (see cslKeywordList) — covers a keyword that hasn't surfaced a
+    // matchedTitle hit yet, or never will. One "keyword | CSL title" pair
+    // per line, same pipe-separated shape as nothing else on this page, so
+    // it's deliberate: a plain comma/newline keyword box would have no way
+    // to carry the second field.
+    const MAX_TAGS = 500;
+    const tags: Record<string, string> = {};
+    for (const raw of String(body.tags || '').split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line || Object.keys(tags).length >= MAX_TAGS) continue;
+      const idx = line.indexOf('|');
+      if (idx === -1) continue;
+      const kw = line.slice(0, idx).trim().toLowerCase();
+      const csl = line.slice(idx + 1).trim();
+      if (!kw || !csl) continue;
+      tags[kw] = csl;
+    }
+    app.cslKeywordTags = tags;
     saveConfig(cfg, userId);
     return json({ ok: true, ...statePayload(userId) });
   }
