@@ -3989,42 +3989,61 @@ ai photo enhancer"></textarea>
           // manual tag. The latter used to render as N separate flat boxes
           // interleaved with real cards, which is the clutter this fixes —
           // they're folded into one compact, collapsed card at the bottom.
+          const webVols = app.keywordWebVolumes || {};
+          const appVols = app.keywordVolumes || {};
           const scored = reports.filter((r) => r.keywordCount).map((r) => {
             const days = (r.overview && r.overview.days) || [];
             const latest = days.length ? days[days.length - 1] : null;
             const prev = days.length > 1 ? days[days.length - 2] : null;
             const buckets = { top10: 0, top30: 0, top100: 0, unranked: 0 };
+            // Total demand behind this listing's keyword set — real web
+            // search volume where it's been entered, falling back to the
+            // 0-100 app-search popularity index for keywords with only
+            // that. This is what actually answers "which listing is worth
+            // my attention", separate from how well it happens to rank
+            // right now (a handful of high-volume keywords stuck at #40
+            // can matter more than a dozen low-volume #1s).
+            let volume = 0, hasWebVol = false;
             for (const t of (r.trends || [])) {
               if (t.position == null) buckets.unranked++;
               else if (t.position <= 10) buckets.top10++;
               else if (t.position <= 30) buckets.top30++;
               else buckets.top100++;
+              const wv = webVols[t.keyword];
+              if (wv != null) { volume += wv; hasWebVol = true; }
+              else volume += appVols[t.keyword] || 0;
             }
-            return { r, days, latest, prev, buckets };
-          }).sort((a, b) => (b.latest ? b.latest.visibility : -1) - (a.latest ? a.latest.visibility : -1));
+            return { r, days, latest, prev, buckets, volume, hasWebVol };
+          }).sort((a, b) => b.volume - a.volume || (b.latest ? b.latest.visibility : -1) - (a.latest ? a.latest.visibility : -1));
           const pending = reports.filter((r) => !r.keywordCount);
 
           // Leaderboard strip: full name on its own line above a thin bar,
           // never truncated (a long CSL title used to get clipped mid-word
           // in a fixed label column) — rank number on the left so "which
-          // listing is winning" reads in one glance down the page.
-          const maxScore = Math.max(10, ...scored.map((s) => s.latest.visibility));
+          // listing matters most" reads in one glance down the page.
+          // Ordered and sized by keyword VOLUME (demand), not visibility —
+          // the question this answers is "which listing is worth my
+          // attention", and a listing can rank well on terms nobody
+          // searches for just as easily as it can rank poorly on terms
+          // that matter a lot.
+          const maxVolume = Math.max(10, ...scored.map((s) => s.volume));
           const glance = scored.map((s, i) => `
             <div class="cslrank-row">
               <span class="cslrank-no">${i + 1}</span>
               <div class="cslrank-main">
-                <div class="cslrank-top"><span class="cslrank-name">${esc(s.r.title)}</span><span class="cslrank-val">${s.latest.visibility.toFixed(1)}</span></div>
-                <div class="cslbar-track"><div class="cslbar-fill" style="width:${Math.max(2, (s.latest.visibility / maxScore) * 100).toFixed(1)}%;"></div></div>
+                <div class="cslrank-top"><span class="cslrank-name">${esc(s.r.title)}</span><span class="cslrank-val">${s.volume ? s.volume.toLocaleString() : '–'}${s.hasWebVol ? '' : ' idx'}</span></div>
+                <div class="cslbar-track"><div class="cslbar-fill" style="width:${Math.max(2, (s.volume / maxVolume) * 100).toFixed(1)}%;"></div></div>
               </div>
             </div>`).join('');
 
-          const cards = scored.map(({ r, days, latest, prev, buckets }) => {
+          const cards = scored.map(({ r, days, latest, prev, buckets, volume, hasWebVol }) => {
             const compSeries = (r.competitors || [])
               .filter((c) => c.overview && (c.overview.days || []).length)
               .map((c, idx) => ({ label: c.title || 'Competitor', color: COMPARE_COLORS[(idx + 1) % COMPARE_COLORS.length], days: c.overview.days }));
-            const rows = (r.trends || []).slice().sort((a, b) => (a.position ?? 999) - (b.position ?? 999)).map((t) => `
+            const rows = (r.trends || []).slice().sort((a, b) => (webVols[b.keyword] ?? appVols[b.keyword] ?? 0) - (webVols[a.keyword] ?? appVols[a.keyword] ?? 0)).map((t) => `
               <tr>
                 <td>${esc(t.keyword)}</td>
+                <td>${volNumCell(webVols[t.keyword] ?? appVols[t.keyword] ?? null)}</td>
                 <td>${posCell(t, app)}</td>
                 <td>${t.best != null ? `#${t.best}` : '–'}</td>
                 <td>${deltaCell(t)}</td>
@@ -4034,6 +4053,7 @@ ai photo enhancer"></textarea>
                 <div class="cslcard-head">
                   <div class="cslcard-title">${esc(r.title)} <span class="pill cc">${r.keywordCount} keyword${r.keywordCount === 1 ? '' : 's'}</span></div>
                   <div class="cslcard-stats">
+                    <div class="tile"><div class="lbl">Volume${hasWebVol ? '' : ' (idx)'}</div><div class="val">${volume ? volume.toLocaleString() : '–'}</div></div>
                     ${tileHtml('Visibility', latest ? latest.visibility : null, prev ? prev.visibility : null, true)}
                     ${days.length >= 2 ? sparkHigh(days.map((d) => d.visibility)) : ''}
                   </div>
@@ -4048,7 +4068,7 @@ ai photo enhancer"></textarea>
               <div class="cslcard-body">
                 ${days.length ? visChart(days, [], [], compSeries, chartWidth(700)) : `<p class="hint">Not enough check history yet for this listing's visibility trend.</p>`}
                 <div class="table-wrap" style="margin-top:10px;"><table>
-                  <thead><tr><th>Keyword</th><th>Rank</th><th>Best</th><th>Δ</th></tr></thead>
+                  <thead><tr><th>Keyword</th><th>Volume</th><th>Rank</th><th>Best</th><th>Δ</th></tr></thead>
                   <tbody>${rows}</tbody>
                 </table></div>
               </div>
@@ -4071,7 +4091,7 @@ ai photo enhancer"></textarea>
 
           return `
           <div class="section-head"><h2>Listings</h2><p class="hint">Which keywords rank under each Custom Store Listing, their current/best rank, and how that listing compares against your linked competitors on those same terms.</p></div>
-          ${glance ? `<div class="chartbox cslglance"><h4>At a glance — visibility by listing</h4>${glance}</div>` : ''}
+          ${glance ? `<div class="chartbox cslglance"><h4>At a glance — search volume by listing</h4>${glance}</div>` : ''}
           ${cards}
           ${pendingCard}`;
         };
