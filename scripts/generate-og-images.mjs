@@ -847,6 +847,13 @@ const SPEC = {
   'apostrophe-in-keyword-matching':
     { art: 'diverge', takeaway: 'Reads the same to a person, not confirmed the same to search',
       a: "women's shoes: with apostrophe", b: 'womens shoes: matching not guaranteed' },
+  'imessage-sticker-extension-own-search-ranking':
+    { art: 'qa', takeaway: 'A bundled extension inherits its listing. It does not rank on its own.' },
+  'renaming-developer-account-affect-ranking':
+    { art: 'qa', takeaway: "Google's ranking docs name title and ratings. Not the developer name." },
+  'session-length-google-play-ranking-signal':
+    { art: 'threshold', takeaway: 'Session length is not a named pillar. It still warns you early.',
+      band: 'documented pillars: value, experience, quality, privacy' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
