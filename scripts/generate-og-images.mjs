@@ -861,6 +861,13 @@ const SPEC = {
   'universal-app-iphone-ipad-rank-differ':
     { art: 'diverge', takeaway: 'Same listing, same keywords. A device gap usually traces elsewhere',
       a: 'one shared record: title, keywords, category', b: 'device gap: usually account, location, or timing' },
+  'teacher-approved-badge-ranking-or-curation':
+    { art: 'qa', takeaway: "Teacher Approved is a rating program. It isn't a listed ranking input." },
+  'game-center-app-store-search-ranking':
+    { art: 'diverge', takeaway: 'Two discovery systems, never cross-referenced by Apple',
+      a: 'Game Center: Games app, widgets, Friends Are Playing', b: 'search rank: title, subtitle, keywords, category' },
+  'more-screenshots-rank-or-just-convert':
+    { art: 'qa', takeaway: 'Screenshots are not a named ranking input on either platform.' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
