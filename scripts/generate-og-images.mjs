@@ -868,6 +868,14 @@ const SPEC = {
       a: 'Game Center: Games app, widgets, Friends Are Playing', b: 'search rank: title, subtitle, keywords, category' },
   'more-screenshots-rank-or-just-convert':
     { art: 'qa', takeaway: 'Screenshots are not a named ranking input on either platform.' },
+  'accessibility-nutrition-labels-search-relevance':
+    { art: 'threshold', takeaway: "A confirmed search input, not just a product page detail",
+      band: 'confirmed: can make a search query more relevant' },
+  'ai-generated-content-policy-ranking':
+    { art: 'qa', takeaway: 'A content-safety rule, not a listed ranking input.' },
+  'backend-downtime-android-vitals-ranking':
+    { art: 'diverge', takeaway: 'The outage is not tracked. A bad crash path from it is',
+      a: 'server outage: not a vitals metric', b: 'unhandled exception from it: counts as a crash' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
