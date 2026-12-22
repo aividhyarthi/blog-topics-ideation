@@ -876,6 +876,12 @@ const SPEC = {
   'backend-downtime-android-vitals-ranking':
     { art: 'diverge', takeaway: 'The outage is not tracked. A bad crash path from it is',
       a: 'server outage: not a vitals metric', b: 'unhandled exception from it: counts as a crash' },
+  'android-app-bundle-affect-play-ranking':
+    { art: 'qa', takeaway: 'Required for packaging. Not named as a ranking input.' },
+  'does-google-play-auto-translate-reviews':
+    { art: 'qa', takeaway: 'Confirmed for Google Play. Not confirmed for Apple.' },
+  'minimum-os-version-search-eligibility':
+    { art: 'qa', takeaway: 'A confirmed install gate. An unconfirmed search question.' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
