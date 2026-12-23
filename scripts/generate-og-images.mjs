@@ -882,6 +882,13 @@ const SPEC = {
     { art: 'qa', takeaway: 'Confirmed for Google Play. Not confirmed for Apple.' },
   'minimum-os-version-search-eligibility':
     { art: 'qa', takeaway: 'A confirmed install gate. An unconfirmed search question.' },
+  'excessive-wake-locks-play-visibility':
+    { art: 'threshold', takeaway: 'A third core vital, with its own 5% published threshold',
+      band: 'bad behavior threshold: 5% overall, no per-device number' },
+  'in-app-purchase-own-app-store-search-result':
+    { art: 'qa', takeaway: 'A documented search lane. Not a boost to your app rank.' },
+  'asking-all-users-review-at-once-manipulation':
+    { art: 'qa', takeaway: 'The policy line is method, not volume or timing.' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
