@@ -889,6 +889,13 @@ const SPEC = {
     { art: 'qa', takeaway: 'A documented search lane. Not a boost to your app rank.' },
   'asking-all-users-review-at-once-manipulation':
     { art: 'qa', takeaway: 'The policy line is method, not volume or timing.' },
+  'data-safety-section-affect-ranking':
+    { art: 'qa', takeaway: 'The cost is removal or blocked updates, not a rank hit.' },
+  'inaccurate-privacy-label-removal-risk':
+    { art: 'qa', takeaway: 'Grouped with metadata rules. The cost is removal.' },
+  'core-vitals-vs-other-vitals-visibility':
+    { art: 'diverge', takeaway: 'Six vitals get the visibility claim. The rest stay silent',
+      a: 'core vitals: crash, ANR, wake locks, memory', b: 'other vitals: no visibility claim either way' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
