@@ -29,6 +29,7 @@ const orgJsonLd = {
   parentOrganization: { '@type': 'Organization', name: INITIATIVE_NAME },
 };
 import PwaHead from '../components/PwaHead.astro';
+import AdSenseScript from '../components/AdSenseScript.astro';
 ---
 
 <!doctype html>
@@ -78,6 +79,7 @@ import PwaHead from '../components/PwaHead.astro';
       footer a { color: var(--muted); }
     </style>
     <PwaHead />
+    <AdSenseScript />
   </head>
   <body>
     <SiteHeader active="about" />

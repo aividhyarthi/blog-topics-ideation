@@ -36,6 +36,7 @@ const softwareAppJsonLd = {
   publisher: { '@type': 'Organization', name: 'AI Vidhyarthi' },
 };
 import PwaHead from '../components/PwaHead.astro';
+import AdSenseScript from '../components/AdSenseScript.astro';
 ---
 
 <!doctype html>
@@ -191,6 +192,7 @@ import PwaHead from '../components/PwaHead.astro';
       .final p { color: var(--muted); margin: 0 0 22px; font-size: 16px; }
     </style>
     <PwaHead />
+    <AdSenseScript />
   </head>
   <body>
     <SiteHeader active="features" />

@@ -1,24 +1,9 @@
 ---
-// Include once in a page's <head> (alongside one or more <AdSlot />s further
-// down that same page) — the loader script itself must load once per page,
-// separate from each individual ad unit. Renders nothing if ADSENSE_CLIENT
-// isn't set.
-//
-// Deferred until the window 'load' event (everything the tool itself needs
-// has already finished) instead of fetched immediately, so the ad network
-// request never competes with the tool's own JS/data calls for bandwidth
-// on first load. adsbygoogle.push() calls queue safely either way, so
-// AdSlot doesn't need to know this script arrives late.
+// Google AdSense loader, written straight into <head> exactly as AdSense gives
+// it, so Google's checker finds it in the page source. Include once per page.
+// Renders nothing if ADSENSE_CLIENT isn't set.
 import { ADSENSE_CLIENT } from '../lib/saas/plans';
 ---
 {ADSENSE_CLIENT && (
-  <script is:inline define:vars={{ client: ADSENSE_CLIENT }}>
-    window.addEventListener('load', () => {
-      const s = document.createElement('script');
-      s.async = true;
-      s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
-      s.crossOrigin = 'anonymous';
-      document.head.appendChild(s);
-    });
-  </script>
+  <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`} crossorigin="anonymous"></script>
 )}
