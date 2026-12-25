@@ -73,5 +73,6 @@ const next = Astro.url.searchParams.get('next') || '/rank';
       $('go').addEventListener('click', submit);
       document.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
     </script>
+    <script is:inline defer src="/scripts/holiday.js"></script>
   </body>
 </html>

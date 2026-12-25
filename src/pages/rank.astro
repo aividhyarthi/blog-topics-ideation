@@ -4386,6 +4386,11 @@ ai photo enhancer"></textarea>
           if (addBtn) addBtn.style.display = 'none';
           applyReadOnly();
         }
+
+        // Holiday theme (public/scripts/holiday.js) reads the rankings from here.
+        // The event is also kept on window in case that script loads later.
+        window.__dashboard = { apps: state.apps, selected: selectedAppKey };
+        window.dispatchEvent(new CustomEvent('apprankr:dashboard', { detail: window.__dashboard }));
       }
 
       // 'config.backup.2026-09-11T12-34-56-789Z.json' -> Date, or null if the
@@ -5149,5 +5154,6 @@ ai photo enhancer"></textarea>
 
       refresh().catch((e) => showErr('Could not load tracker state: ' + (e && e.message ? e.message : e)));
     </script>
+    {product && <script is:inline defer src="/scripts/holiday.js"></script>}
   </body>
 </html>
