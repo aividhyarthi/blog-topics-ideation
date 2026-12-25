@@ -22,6 +22,10 @@ export interface Annotation {
    * after. Optional: broad changes (a redesign, a paid push) have nothing
    * specific to list here. */
   keywords?: string[];
+  /** Email of whoever logged this (the owner, or a guest with write access
+   * to this app). Absent for annotations logged before this field existed,
+   * and in internal mode where there's no per-user login at all. */
+  addedBy?: string;
 }
 
 export interface TrackedApp {

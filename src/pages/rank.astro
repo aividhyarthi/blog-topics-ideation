@@ -310,6 +310,7 @@ const limitsText = product && plan
       .anntype.paid { background: var(--blue-tint); color: var(--blue); }
       .anntext { flex: 1; font-size: 13px; }
       .annimpact { margin-top: 4px; font-size: 12.5px; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .annby { color: var(--muted); font-style: italic; }
       .ann-delta { font-weight: 800; font-size: 12.5px; }
       .ann-delta.up { color: var(--ok); }
       .ann-delta.down { color: var(--bad); }
@@ -2586,9 +2587,10 @@ ai photo enhancer"></textarea>
             return `<div class="annkw-row"><span class="annkw-name">${esc(k.keyword)}</span><span class="annkw-vals">${b} → ${af} ${arrow}</span></div>`;
           }).join('');
           const kwBlock = kwRows ? `<div class="annkw">${kwRows}</div>` : '';
+          const byHtml = a.addedBy ? `<span class="annby">added by ${esc(a.addedBy)}</span>` : '';
           return `<div class="annrow">
             <span class="anntype ${a.type}">${ANN_TYPE_LABEL[a.type] || a.type}</span>
-            <div class="anntext"><b>${esc(fmtDay(a.date))}</b> — ${esc(a.label)}<div class="annimpact">${deltaHtml}${detail ? `<span>${esc(detail)}</span>` : ''}</div>${kwBlock}</div>
+            <div class="anntext"><b>${esc(fmtDay(a.date))}</b> — ${esc(a.label)}<div class="annimpact">${deltaHtml}${detail ? `<span>${esc(detail)}</span>` : ''}${byHtml}</div>${kwBlock}</div>
             <button class="ghost danger small" data-act="remove-annotation" data-id="${escAttr(a.id)}" title="Remove annotation">×</button>
           </div>`;
         }).join('');

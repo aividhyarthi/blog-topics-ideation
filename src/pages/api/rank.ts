@@ -1086,7 +1086,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
     // moves. Reuses the same parser as the keyword-list boxes elsewhere —
     // comma/newline separated, lowercased, deduped.
     const keywords = parseKeywordsWithVolumes(body.keywords, 40).keywords;
-    const annotation: Annotation = { id: randomUUID(), date, type, label, ...(keywords.length ? { keywords } : {}) };
+    const addedBy = locals.user?.email ? locals.user.email.toLowerCase() : undefined;
+    const annotation: Annotation = { id: randomUUID(), date, type, label, ...(keywords.length ? { keywords } : {}), ...(addedBy ? { addedBy } : {}) };
     app.annotations = [...(app.annotations || []), annotation];
     saveConfig(cfg, userId);
     return json({ ok: true, ...statePayload(userId) });
