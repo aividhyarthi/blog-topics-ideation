@@ -21,6 +21,7 @@ const displayMaxApps = plan && !guest && isAdminEmail(user?.email) ? plan.maxApp
 const limitsText = product && plan
   ? `Your ${plan.name} plan tracks up to ${displayMaxApps} of your own apps (${plan.maxCompetitorsPerApp} competitors each, which don't count towards the limit), ${plan.maxKeywordsPerApp} keywords each.`
   : 'Up to 15 apps, 60 keywords each.';
+import PwaHead from '../components/PwaHead.astro';
 ---
 
 <!doctype html>
@@ -70,6 +71,7 @@ const limitsText = product && plan
       .usertrigger .caret { opacity: 0.7; }
       .userdropdown { display: none; position: absolute; right: 0; top: calc(100% + 6px); background: var(--card2); border: 1px solid var(--line); border-radius: 9px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); min-width: 190px; overflow: hidden; z-index: 50; }
       .userdropdown.open { display: block; }
+      .usermenu .userdropdown a[hidden] { display: none; }
       .usermenu .userdropdown a { display: block; padding: 9px 13px; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; background: none; border: none; border-radius: 0; }
       .usermenu .userdropdown a:hover { background: var(--card); }
       .usermenu .userdropdown a + a { border-top: 1px solid var(--line); }
@@ -600,6 +602,7 @@ const limitsText = product && plan
         .catrow .cv:not(.cvol) { display: none; }
       }
     </style>
+    {product && <PwaHead />}
   </head>
   <body>
     {/* Step 2 layout: left sidebar (brand, app switcher, section tabs, tool links, account) + main column.
@@ -653,6 +656,7 @@ const limitsText = product && plan
               <div class="userdropdown" id="userdropdown">
                 <a href="/account">Account &amp; billing</a>
                 <a href="/about">About</a>
+                <a href="#" data-install-app hidden onclick="event.preventDefault()">Install app</a>
                 <a href="#" id="logout">Log out</a>
               </div>
             </div>

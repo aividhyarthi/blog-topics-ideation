@@ -196,6 +196,7 @@ const fallbacks: DykCard[] = [
 ];
 for (const f of fallbacks) { if (cards.length < 2) cards.push(f); }
 const dykCards = cards.slice(0, 4);
+import PwaHead from '../components/PwaHead.astro';
 ---
 
 <!doctype html>
@@ -349,6 +350,7 @@ const dykCards = cards.slice(0, 4);
       .dyk-tag { text-transform: none; letter-spacing: 0; font-weight: 600; }
       .cta-btn { font-weight: 500; }
     </style>
+    {product && <PwaHead />}
   </head>
   <body>
     <div class={product ? 'appshell' : ''}>

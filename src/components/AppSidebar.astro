@@ -34,6 +34,7 @@ const links = product
         <div class="userdropdown" id="userdropdown">
           <a href="/account">Account &amp; billing</a>
           <a href="/about">About</a>
+          <a href="#" data-install-app hidden onclick="event.preventDefault()">Install app</a>
           <a href="#" id="logout">Log out</a>
         </div>
       </div>
@@ -63,6 +64,7 @@ const links = product
   .appnav .usertrigger { width: 100%; max-width: none; text-align: left; display: flex; justify-content: space-between; gap: 8px; border: 1px solid var(--n-line); border-radius: 8px; background: none; color: var(--n-muted); font: inherit; font-weight: 500; padding: 6px 11px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .appnav .userdropdown { display: none; position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); background: var(--n-card); border: 1px solid var(--n-line); border-radius: 10px; box-shadow: 0 14px 34px -10px rgba(0,0,0,0.3); overflow: hidden; z-index: 50; }
   .appnav .userdropdown.open { display: block; }
+  .appnav .userdropdown a[hidden] { display: none; }
   .appnav .userdropdown a { display: block; padding: 9px 13px; font-size: 13px; font-weight: 500; color: var(--n-ink); text-decoration: none; }
   .appnav .userdropdown a:hover { background: var(--n-soft); }
   .appnav .userdropdown a + a { border-top: 1px solid var(--n-line); }

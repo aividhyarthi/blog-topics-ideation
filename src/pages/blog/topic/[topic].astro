@@ -30,6 +30,7 @@ const { theme, posts } = Astro.props;
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const canonical = `${SITE_URL}/blog/topic/${topicSlug(theme)}`;
 const description = `${posts.length} guide${posts.length === 1 ? '' : 's'} on ${theme.toLowerCase()} for app store optimization, from the team behind ${BRAND}.`;
+import PwaHead from '../../../components/PwaHead.astro';
 ---
 
 <!doctype html>
@@ -79,6 +80,7 @@ const description = `${posts.length} guide${posts.length === 1 ? '' : 's'} on ${
       .sidebar-slot { position: sticky; top: 24px; }
       @media (max-width: 560px) { .postcard { flex-direction: column; } .postcard .thumb { width: 100%; height: auto; aspect-ratio: 16/9; } }
     </style>
+    <PwaHead />
   </head>
   <body>
     <BlogTopNav active="blog" />

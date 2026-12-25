@@ -46,6 +46,7 @@ const planPayment = Object.values(PLANS).map((p) => {
   };
 });
 const cancelWa = waLink(`Hi, I'd like to cancel my ${BRAND} ${plan.name} plan subscription. My account email is ${user.email}.`);
+import PwaHead from '../components/PwaHead.astro';
 ---
 
 <!doctype html>
@@ -143,6 +144,7 @@ const cancelWa = waLink(`Hi, I'd like to cancel my ${BRAND} ${plan.name} plan su
       .card { border-radius: 12px; box-shadow: none; }
       main { padding-top: 26px; }
     </style>
+    <PwaHead />
   </head>
   <body>
     <div class="appshell">

@@ -13,6 +13,7 @@ const product = Boolean(Astro.locals.productMode);
 const user = Astro.locals.user || null;
 const plan = user ? planOf(user.plan) : null;
 const access = user ? checkAccess(user.status, user.trialEndsAt) : null;
+import PwaHead from '../components/PwaHead.astro';
 ---
 
 <!doctype html>
@@ -275,6 +276,7 @@ const access = user ? checkAccess(user.status, user.trialEndsAt) : null;
       input[type=text], input[type=url], textarea, select { border-radius: 8px; }
       .impcard, .fvcard, .gauge, .mcell, .fixrow, .pillar, .tablewrap { box-shadow: none; }
     </style>
+    {product && <PwaHead />}
   </head>
   <body>
     <div class="appshell">

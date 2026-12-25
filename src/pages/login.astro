@@ -3,6 +3,7 @@ import { BRAND, SITE_URL } from '../lib/saas/plans';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 if (Astro.locals.user) return Astro.redirect('/rank');
 const next = Astro.url.searchParams.get('next') || '/rank';
+import PwaHead from '../components/PwaHead.astro';
 ---
 
 <!doctype html>
@@ -38,6 +39,7 @@ const next = Astro.url.searchParams.get('next') || '/rank';
       .alt { text-align: center; font-size: 13px; color: var(--muted); margin-top: 16px; }
       .alt a { color: var(--pink-dark); font-weight: 700; text-decoration: none; }
     </style>
+    <PwaHead />
   </head>
   <body>
     <div class="card">

@@ -79,6 +79,7 @@ const breadcrumbJsonLd = {
     { '@type': 'ListItem', position: 3, name: post.data.title, item: canonicalUrl },
   ],
 };
+import PwaHead from '../../components/PwaHead.astro';
 ---
 
 <!doctype html>
@@ -167,6 +168,7 @@ const breadcrumbJsonLd = {
       footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 30px 0; border-top: 1px solid var(--line); margin-top: 30px; }
       footer a { color: var(--muted); }
     </style>
+    <PwaHead />
   </head>
   <body>
     <BlogTopNav active="blog" />
