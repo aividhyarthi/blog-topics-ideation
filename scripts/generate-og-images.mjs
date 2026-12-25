@@ -896,6 +896,10 @@ const SPEC = {
   'core-vitals-vs-other-vitals-visibility':
     { art: 'diverge', takeaway: 'Six vitals get the visibility claim. The rest stay silent',
       a: 'core vitals: crash, ANR, wake locks, memory', b: 'other vitals: no visibility claim either way' },
+  'core-spotlight-app-store-search-ranking':
+    { art: 'qa', takeaway: 'A private, on-device index. Not an App Store ranking input.' },
+  'android-app-links-play-store-search-ranking':
+    { art: 'qa', takeaway: 'App Links route a tap. They do not feed Play search.' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
