@@ -6,7 +6,8 @@ import { readReport } from '../../lib/report/store';
 
 const saved = readReport(Astro.params.token || '');
 const r = saved?.report;
-if (!r) Astro.response.status = 404;
+// 410, not 404: Astro swaps any 404 for its own blank error page.
+if (!r) Astro.response.status = 410;
 Astro.response.headers.set('Cache-Control', 'no-store');
 Astro.response.headers.set('Referrer-Policy', 'no-referrer');
 Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
