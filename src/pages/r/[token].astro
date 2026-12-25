@@ -1,0 +1,136 @@
+---
+// The shared competitor report: readable by anyone holding the link, without a
+// login. No analytics or ads here, so the private address is not sent to them.
+import { BRAND } from '../../lib/saas/plans';
+import { readReport } from '../../lib/report/store';
+
+const saved = readReport(Astro.params.token || '');
+const r = saved?.report;
+if (!r) Astro.response.status = 404;
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+
+const day = (s: string | null) => s ? new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
+const pos = (p: number | null) => (p == null ? '–' : `#${p}`);
+const move = (now: number | null, before: number | null) => {
+  if (now == null && before == null) return null;
+  if (before == null) return null;
+  if (now == null) return { c: 'down', t: 'dropped out' };
+  if (now === before) return null;
+  return now < before ? { c: 'up', t: `▲ ${before - now}` } : { c: 'down', t: `▼ ${now - before}` };
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{r ? `${r.appName}: competitor report` : 'Report not available'} · {BRAND}</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="/"><span>AR</span>{BRAND}</a>
+        {r && <button type="button" id="print">Save as PDF</button>}
+      </header>
+      {!r ? (
+        <section><h1>This report is not available</h1><p>The link may be mistyped, or its owner has switched it off.</p></section>
+      ) : (
+        <Fragment>
+          <h1>{r.appName}: competitor report</h1>
+          <p class="muted">
+            Made {day(r.createdAt)}.
+            {r.rankDate && ` Rankings from ${day(r.rankDate)}`}{r.compareDate && `, compared with ${day(r.compareDate)}`}.
+          </p>
+
+          <section class="todo">
+            <h2>What to do next</h2>
+            <ol>{r.actions.map((a) => <li>{a}</li>)}</ol>
+          </section>
+
+          {r.summary && <section><h2>Summary</h2><p class="pre">{r.summary}</p><p class="muted">Written by AI from the numbers below.</p></section>}
+
+          <section>
+            <h2>You and your competitors</h2>
+            <div class="scroll"><table>
+              <thead><tr><th>App</th><th>ASO score</th><th>Rating</th><th>Installs</th><th>Keywords ranked</th><th>In top 10</th></tr></thead>
+              <tbody>{r.apps.map((a) => (
+                <tr class={a.isYou ? 'you' : ''}>
+                  <td>{a.name}{a.isYou && <em> (you)</em>}</td>
+                  <td>{a.score ?? '–'}{a.score != null && a.scoreBefore != null && a.score !== a.scoreBefore && <small class={a.score > a.scoreBefore ? 'up' : 'down'}> {a.score > a.scoreBefore ? '▲' : '▼'} {Math.abs(a.score - a.scoreBefore)}</small>}</td>
+                  <td>{a.rating != null ? a.rating.toFixed(1) + ' ★' : '–'}</td>
+                  <td>{a.installs ?? '–'}</td>
+                  <td>{a.ranked}</td>
+                  <td>{a.top10}</td>
+                </tr>
+              ))}</tbody>
+            </table></div>
+          </section>
+
+          <section>
+            <h2>Listing changes</h2>
+            {!r.previousAt ? <p class="muted">This is the first report. Update it next week to see what changed in each listing.</p>
+              : !r.apps.some((a) => a.changes.length) ? <p class="muted">No title, description or screenshot changes since {day(r.previousAt)}.</p>
+              : r.apps.filter((a) => a.changes.length).map((a) => <div><h3>{a.name}</h3><ul>{a.changes.map((c) => <li>{c}</li>)}</ul></div>)}
+          </section>
+
+          {r.keywords.length > 0 && (
+            <section>
+              <h2>Keyword positions</h2>
+              <div class="scroll"><table>
+                <thead><tr><th>Keyword</th>{r.apps.map((a) => <th>{a.isYou ? 'You' : a.name}</th>)}</tr></thead>
+                <tbody>{r.keywords.map((k) => {
+                  const m = move(k.now[0], k.before);
+                  return (
+                    <tr>
+                      <td>{k.keyword}</td>
+                      {k.now.map((p, i) => <td class={i === 0 ? 'you' : ''}>{pos(p)}{i === 0 && m && <small class={m.c}> {m.t}</small>}</td>)}
+                    </tr>
+                  );
+                })}</tbody>
+              </table></div>
+              <p class="muted">– means not found in the search results checked.</p>
+            </section>
+          )}
+
+          {r.fixes.length > 0 && <section><h2>Listing fixes for your app</h2><ul>{r.fixes.map((f) => <li>{f}</li>)}</ul></section>}
+          {r.notes.map((n) => <p class="muted">{n}</p>)}
+          <footer>Made with <a href="/">{BRAND}</a>. Know where your app ranks, every keyword, every day.</footer>
+        </Fragment>
+      )}
+    </main>
+    <script is:inline>
+      var b = document.getElementById('print');
+      if (b) b.addEventListener('click', function () { window.print(); });
+    </script>
+  </body>
+</html>
+<style>
+  body { margin: 0; background: #f6f6f7; color: #171717; font: 14px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 18px 14px 50px; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  .brand { display: flex; gap: 8px; align-items: center; font-weight: 800; color: inherit; text-decoration: none; }
+  .brand span { width: 24px; height: 24px; border-radius: 7px; background: #16181d; color: #fff; display: grid; place-items: center; font-size: 10px; }
+  button { background: #16181d; color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer; }
+  h1 { font-size: 23px; line-height: 1.25; margin: 22px 0 4px; overflow-wrap: anywhere; }
+  h2 { font-size: 15px; margin: 0 0 8px; }
+  h3 { font-size: 13.5px; margin: 10px 0 0; }
+  section { background: #fff; border: 1px solid #ececec; border-radius: 14px; padding: 16px; margin-top: 14px; overflow-wrap: anywhere; }
+  .todo { border-color: #16181d; border-width: 2px; }
+  ol, ul { margin: 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  .muted { color: #6b7280; font-size: 12.5px; }
+  .pre { white-space: pre-line; margin: 0; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #ececec; vertical-align: top; overflow-wrap: normal; }
+  th { font-size: 11.5px; color: #6b7280; min-width: 62px; }
+  tr.you td, td.you { background: #f3f6ff; }
+  .up { color: #0f7a4f; white-space: nowrap; }
+  .down { color: #b42318; white-space: nowrap; }
+  footer { text-align: center; color: #9ca3af; font-size: 12px; margin-top: 26px; }
+  @media print { button { display: none; } body { background: #fff; } section { break-inside: avoid; } .scroll { overflow: visible; } table { font-size: 10.5px; } }
+</style>

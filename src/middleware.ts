@@ -36,14 +36,14 @@ if (process.env.PRODUCT_MODE) {
 // /api/mcp authenticates itself via a personal API key (Bearer token), not
 // the session cookie — see api/mcp.ts — so it's public here the same way
 // /api/cron/ is: open at the middleware layer, gated inside the route.
-const PUBLIC_PREFIXES = ['/login', '/signup', '/about', '/blog', '/api/auth/', '/api/cron/', '/api/mcp', '/_astro/', '/favicon', '/robots', '/sitemap', '/llms', '/ads'];
+const PUBLIC_PREFIXES = ['/login', '/signup', '/about', '/blog', '/api/auth/', '/api/cron/', '/api/mcp', '/_astro/', '/favicon', '/robots', '/sitemap', '/llms', '/ads', '/r/'];
 // Product routes; anything NOT in this list is an internal tool and 404s in product mode.
-const PRODUCT_PREFIXES = ['/', '/landing', '/login', '/signup', '/about', '/blog', '/account', '/rank', '/aso', '/welcome', '/admin', '/api/admin', '/api/auth/', '/api/account', '/api/rank', '/api/aso', '/api/aso-variants', '/api/shares', '/api/mcp', '/api/cron/', '/_astro/', '/favicon', '/robots', '/sitemap', '/llms', '/ads'];
+const PRODUCT_PREFIXES = ['/', '/landing', '/login', '/signup', '/about', '/blog', '/account', '/rank', '/aso', '/welcome', '/admin', '/api/admin', '/api/auth/', '/api/account', '/api/rank', '/api/aso', '/api/aso-variants', '/api/shares', '/api/mcp', '/api/cron/', '/_astro/', '/favicon', '/robots', '/sitemap', '/llms', '/ads', '/r/', '/api/report'];
 // The two paid tools — gated on a live trial/subscription (checked below).
 // /welcome reads the same tracked-app data as /rank, so it needs the same
 // gate — no point showing a "quick snapshot" of data that's behind the
 // paywall to a trial-expired visitor.
-const PAID_TOOL_PREFIXES = ['/rank', '/api/rank', '/aso', '/api/aso', '/api/aso-variants', '/welcome'];
+const PAID_TOOL_PREFIXES = ['/rank', '/api/rank', '/aso', '/api/aso', '/api/aso-variants', '/api/report', '/welcome'];
 
 const isJsonRoute = (path: string) => path.startsWith('/api/');
 const json = (data: unknown, status: number) =>

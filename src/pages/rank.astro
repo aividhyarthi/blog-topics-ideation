@@ -775,7 +775,7 @@ ai photo enhancer"></textarea>
       </div>
     </div>
 
-    <script define:vars={{ BRAND_NAME: product ? BRAND : 'CiteRank' }}>
+    <script define:vars={{ BRAND_NAME: product ? BRAND : 'CiteRank', CAN_SHARE: product }}>
       const $ = (id) => document.getElementById(id);
       let state = { apps: [], lastCheckedAt: null, snapshotDays: [] };
       let selectedAppKey = null;
@@ -3626,6 +3626,7 @@ ai photo enhancer"></textarea>
             <div class="btns no-print">
               <button class="ghost" data-act="check-one">Check now</button>
               <button class="ghost" data-act="pdf">Export PDF</button>
+              ${CAN_SHARE && !state.readOnly && isPrimaryLike(app) ? `<button class="ghost" data-act="share-report" data-report-key="${escAttr(app.key)}">Share report</button>` : ''}
             </div>
           </div>`;
 
@@ -5159,5 +5160,6 @@ ai photo enhancer"></textarea>
       refresh().catch((e) => showErr('Could not load tracker state: ' + (e && e.message ? e.message : e)));
     </script>
     {product && <script is:inline defer src="/scripts/holiday.js"></script>}
+    {product && <script is:inline defer src="/scripts/report.js"></script>}
   </body>
 </html>
