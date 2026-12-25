@@ -511,6 +511,11 @@ import PwaHead from '../components/PwaHead.astro';
         .navfoot { display: none; margin-top: 0; }
         .appnav.navopen .navfoot { display: flex; }
         .side-pop { max-height: 55vh; }
+        /* Phone: keep the app switcher and tabs on screen while scrolling. overflow must stay
+           visible, or the app list is cut off at the bottom of this header. */
+        .appnav { position: sticky; top: 0; z-index: 60; overflow: visible; }
+        .appnav.navopen { position: relative; }
+        .appnav .sidebar { top: 0; }
       }
       @media print { .appnav { display: none !important; } .appshell { display: block; } }
       /* ===== design layer v2 — stage 8: keep ads out of the navigation =====

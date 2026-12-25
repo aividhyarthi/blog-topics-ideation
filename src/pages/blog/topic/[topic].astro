@@ -8,6 +8,7 @@ import GoogleAnalytics from '../../../components/GoogleAnalytics.astro';
 import AdSenseMeta from '../../../components/AdSenseMeta.astro';
 import AdSenseScript from '../../../components/AdSenseScript.astro';
 import BlogSidebar from '../../../components/BlogSidebar.astro';
+import ShareBar from '../../../components/ShareBar.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import BlogTopNav from '../../../components/BlogTopNav.astro';
 import BlogSubNav from '../../../components/BlogSubNav.astro';
@@ -92,6 +93,7 @@ import PwaHead from '../../../components/PwaHead.astro';
             <a href="/">Home</a><span class="sep">/</span><a href="/blog">Blog</a><span class="sep">/</span><span>{theme}</span>
           </nav>
           <h1>{theme}</h1>
+          <ShareBar url={`${SITE_URL}/blog/topic/${topicSlug(theme)}`} title={`${theme}: AppRankr guides`} label="Share" />
           <p class="lede">{description}</p>
           <div class="postlist">
             {posts.map((post) => (

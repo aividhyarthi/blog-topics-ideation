@@ -22,6 +22,7 @@ const { active } = Astro.props as Props;
     <a class="plain" class:list={[active === 'blog' && 'active']} href="/blog">Blog</a>
     <a class="plain" class:list={[active === 'about' && 'active']} href="/about">About</a>
     <span class="mail" id="nav-mail" style="display:none;"></span>
+    <button type="button" class="getapp" data-install-app hidden>Get app</button>
     <a class="plain" id="nav-login" href="/login">Log in</a>
     <a class="btn" id="nav-cta" href="/signup">Start free trial</a>
     <a class="plain" id="nav-signout" href="#" style="display:none;">Sign out</a>
@@ -45,6 +46,8 @@ const { active } = Astro.props as Props;
   .navlinks a.plain.active { color: #fff; }
   .navlinks .mail { color: #6b7280; font-size: 12.5px; font-weight: 600; max-width: 32vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .navlinks a.btn { text-decoration: none; font-weight: 700; font-size: 13.5px; border-radius: 8px; padding: 8px 15px; background: #fff; color: #16181d; white-space: nowrap; }
+  .getapp { background: none; border: 1px solid #4b5563; color: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .getapp[hidden] { display: none; }
   .navlinks a.btn:hover { background: #d1d5db; }
 </style>
 

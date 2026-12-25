@@ -15,6 +15,7 @@ const user = Astro.locals.user;
     <a class="sh-plain" class:list={[active === 'features' && 'sh-active']} href="/#features">Features</a>
     <a class="sh-plain" class:list={[active === 'blog' && 'sh-active']} href="/blog">Blog</a>
     <a class="sh-plain" class:list={[active === 'about' && 'sh-active']} href="/about">About</a>
+    <button type="button" class="sh-getapp" data-install-app hidden>Get app</button>
     {user ? (
       <>
         <span class="sh-mail">{user.email}</span>
@@ -44,6 +45,8 @@ const user = Astro.locals.user;
   .sh-plain.sh-active { color: #fff; }
   .sh-mail { color: #6b7280; font-size: 12.5px; font-weight: 600; max-width: 32vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sh-btn { text-decoration: none; font-weight: 700; font-size: 13.5px; border-radius: 8px; padding: 8px 15px; background: #fff; color: #16181d; white-space: nowrap; display: inline-block; }
+  .sh-getapp { background: none; border: 1px solid #4b5563; color: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .sh-getapp[hidden] { display: none; }
   .sh-btn:hover { background: #d1d5db; }
 </style>
 

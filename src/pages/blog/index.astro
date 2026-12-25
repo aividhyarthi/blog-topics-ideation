@@ -14,6 +14,7 @@ import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 import AdSenseMeta from '../../components/AdSenseMeta.astro';
 import AdSenseScript from '../../components/AdSenseScript.astro';
 import BlogSidebar from '../../components/BlogSidebar.astro';
+import ShareBar from '../../components/ShareBar.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import BlogTopNav from '../../components/BlogTopNav.astro';
 import BlogSubNav from '../../components/BlogSubNav.astro';
@@ -109,6 +110,7 @@ import PwaHead from '../../components/PwaHead.astro';
       <div class="wrap layout">
         <div>
           <h1>ASO &amp; App Ranking Guides</h1>
+          <ShareBar url={`${SITE_URL}/blog`} title={"ASO & App Ranking Guides"} label="Share" />
           <p class="lede">Practical, no-fluff writing on App Store Optimization, keyword research, and what actually moves your app's rank on Google Play and the App Store.</p>
 
 

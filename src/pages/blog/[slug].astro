@@ -12,6 +12,7 @@ import AdSenseMeta from '../../components/AdSenseMeta.astro';
 import AdSenseScript from '../../components/AdSenseScript.astro';
 import BlogSidebar from '../../components/BlogSidebar.astro';
 import InlineTrialBanner from '../../components/InlineTrialBanner.astro';
+import ShareBar from '../../components/ShareBar.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import BlogTopNav from '../../components/BlogTopNav.astro';
 import BlogSubNav from '../../components/BlogSubNav.astro';
@@ -182,6 +183,7 @@ import PwaHead from '../../components/PwaHead.astro';
           <a class="posttheme" href={`/blog/topic/${topicSlug(post.data.theme)}`}>{post.data.theme}</a>
           <h1>{post.data.title}</h1>
           <div class="postmeta">{fmt(post.data.publishDate)} · {post.data.author}</div>
+          <ShareBar url={canonicalUrl} title={post.data.title} label="Share" />
           <img class="hero" src={post.data.image} width="1200" height="675" alt={post.data.title} />
           <article><Content /></article>
           <InlineTrialBanner />
