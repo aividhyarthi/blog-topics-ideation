@@ -900,6 +900,10 @@ const SPEC = {
     { art: 'qa', takeaway: 'A private, on-device index. Not an App Store ranking input.' },
   'android-app-links-play-store-search-ranking':
     { art: 'qa', takeaway: 'App Links route a tap. They do not feed Play search.' },
+  'developer-card-app-store-search-ranking':
+    { art: 'qa', takeaway: 'A named search result type. Not a listed rank factor.' },
+  'top-grossing-vs-top-free-chart-calculation':
+    { art: 'qa', takeaway: 'Neither chart has a published calculation anywhere.' },
 };
 
 /* ------------------------------- art pieces ------------------------------- */
